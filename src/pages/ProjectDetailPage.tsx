@@ -148,7 +148,7 @@ export function ProjectDetailPage() {
         </header>
 
         <div className="detail-main-visual">
-          <ProjectMediaSlider media={project.media} fallbackVideoSrc={project.videoSrc} visualType={project.visualType} title={project.title} />
+          <ProjectMediaSlider media={project.media} fallbackVideoSrc={project.videoSrc} visualType={project.visualType} mockupText={project.mockupText} title={project.title} />
         </div>
 
         <div className="detail-action-row">
