@@ -203,6 +203,61 @@ export const projects: Project[] = [
     deployUrl: "https://oreum-theta.vercel.app",
   },
   {
+    slug: "ieogagi",
+    title: "이어가기",
+    englishTitle: "Ieogagi",
+    subtitle: "아동센터 봉사 멘토 인계 수첩 · 배정 기간에만 아동 기록이 열리는 보안 설계 웹 서비스",
+    type: "공모전 팀 프로젝트 (2026 SW개발보안 경진대회)",
+    period: "2026.09 ~ 2026.11",
+    members: "4명 (팀 임팩트)",
+    role: "보안 테스트",
+    roleDescription:
+      "팀에서 보안 테스트를 맡아, 완성된 서비스에 수동 공격 시나리오를 시도하며 권한·인증 설계가 실제로 막아 내는지 확인했습니다. 팀원 모두와 함께 사용성 자체 점검과 시연 영상 제작에 참여했습니다.",
+    roles: [
+      "수동 공격 시나리오 테스트",
+      "공통: 사용성 자체 점검, 시연 영상 제작",
+    ],
+    award: "SW개발보안 경진대회 우수상",
+    awardDate: "2026.11",
+    tags: ["Security Testing", "FastAPI", "React", "PostgreSQL", "Docker Compose", "Semgrep"],
+    cardTags: ["Security Testing", "FastAPI", "React", "PostgreSQL"],
+    summary:
+      "봉사 멘토가 바뀌어도 아이의 학습 기록이 이어지도록 돕는 인계 수첩으로, 멘토는 담당자가 정한 배정 기간에만 아동 기록을 볼 수 있습니다.",
+    description:
+      "지역아동센터 봉사 멘토가 바뀌면 새 멘토는 아이를 처음부터 다시 파악해야 하고, 그렇다고 기록을 열어 주면 봉사를 마친 사람에게도 열람 권한이 남습니다. 이어가기는 '배정 기간이 곧 열람 권한'이라는 원칙으로 인계와 권한 회수를 묶었습니다. 멘토는 회차마다 세 칸만 기록하고, 후임 멘토의 배정이 시작되면 인계 카드가 열리며, 기간이 끝나거나 회수되면 다음 요청부터 자동으로 닫힙니다.",
+    features: [
+      "회차별 세 칸 기록 (그날 한 것 / 막힌 곳 / 다음에 할 것)",
+      "후임 멘토 배정 시작일에 열리는 인계 카드",
+      "배정 기간 밖이거나 회수된 경우 다음 요청부터 열람 차단",
+      "담당자 메모 AES-256-GCM 암호화, 세션 쿠키·CSRF 방어, 감사 로그",
+      "자체 Semgrep 규칙 26개와 8단계 자동 보안 점검, 백엔드 테스트 136개",
+    ],
+    highlights: [
+      "2026 SW개발보안 경진대회 결선(11팀)에 진출해 우수상(첨단분야 혁신융합대학 사업협의회장상)을 받았습니다.",
+      "KISA 소프트웨어 개발보안 가이드의 보안약점 49개 항목을 코드와 대조한 프로젝트에서 보안 테스트를 맡았습니다.",
+    ],
+    showHighlights: true,
+    learnings: [
+      "기능이 '동작하는지'와 '막아야 할 것을 막는지'는 다른 질문이라는 점을 공격자 입장에서 테스트하며 배웠습니다.",
+      "권한 확인을 한 곳에 모으고 자동 규칙으로 누락을 막는 설계가 테스트 범위를 얼마나 줄여 주는지 경험했습니다.",
+    ],
+    media: [
+      {
+        type: "youtube",
+        src: "https://youtu.be/NphndDwIK5k",
+        alt: "이어가기 시연 영상",
+        caption: "이어가기 시연 영상",
+      },
+    ],
+    visualType: "rewind",
+    mockupText: {
+      label: "SECURE HANDOVER NOTE",
+      detail: "Access = Assignment Period",
+      extra: "FastAPI / PostgreSQL",
+    },
+    githubUrl: "https://github.com/Chae102/2026_Sogaeding_Ieogagi",
+  },
+  {
     slug: "pebble",
     title: "Pebble",
     koreanTitle: "페블",

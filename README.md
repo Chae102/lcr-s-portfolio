@@ -19,6 +19,7 @@
 |---|---|---|---|
 | 빌려드립니다 | 팀 (2명) · 실서비스 | 백엔드, 인프라 | [dmu-loan/campus-loan](https://github.com/dmu-loan/campus-loan) |
 | 오름 | 공모전 팀 (3명) | 기획, 데이터 분석, 풀스택 개발 | [oreum-welfare/oreum](https://github.com/oreum-welfare/oreum) |
+| 이어가기 🏆 | 공모전 팀 (4명) · SW개발보안 경진대회 우수상 | 보안 테스트 | [Chae102/2026_Sogaeding_Ieogagi](https://github.com/Chae102/2026_Sogaeding_Ieogagi) (비공개) |
 | Pebble | UMC 팀 | 프론트엔드 개발 | [umc-pebble/Pebble-Frontend](https://github.com/umc-pebble/Pebble-Frontend) |
 | TIREON | 공모전 팀 (3명) | 기획, QA, 버그 수정 | [TIREON1/TIREON](https://github.com/TIREON1/TIREON) |
 | LED 타일 카트 배틀 아레나 | IoT 팀 (2명) | 기획, 시스템 설계, 하드웨어, 소프트웨어 통합 | [Chae102/autonomous-battle-kart](https://github.com/Chae102/autonomous-battle-kart) |
