@@ -1,59 +1,44 @@
-import { ArrowLeft, ArrowRight, ExternalLink, GitBranch } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ProjectMediaSlider } from "../components/ProjectMediaSlider";
+import { MediaPlayer } from "../components/MediaPlayer";
+import { ProjectThumb } from "../components/ProjectThumb";
 import type { Project } from "../data/projects";
 import { projects } from "../data/projects";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
+import { getProjectPreview, projectNumber, teamLabel } from "../utils/projectPreview";
 
-type DetailSectionProps = {
-  eyebrow?: string;
-  title: string;
-  children: ReactNode;
-};
-
-function DetailSection({ eyebrow, title, children }: DetailSectionProps) {
+function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section className="detail-article-section">
-      {eyebrow ? <p className="detail-section-eyebrow">{eyebrow}</p> : null}
-      <h2>{title}</h2>
+    <section className="doc-section" aria-labelledby={`sec-${id}`}>
+      <h2 id={`sec-${id}`} className="doc-section__title">
+        <span className="tone-green" aria-hidden="true">
+          ##{" "}
+        </span>
+        {title}
+      </h2>
       {children}
     </section>
   );
 }
 
-function DetailCardList({ items }: { items: string[] }) {
+function Numbered({ items }: { items: string[] }) {
   return (
-    <ul className="detail-card-list">
+    <ol className="doc-list">
       {items.map((item, index) => (
         <li key={item}>
-          <span>{String(index + 1).padStart(2, "0")}</span>
-          <p>{item}</p>
+          <span className="doc-list__num" aria-hidden="true">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          <span>{item}</span>
         </li>
       ))}
-    </ul>
+    </ol>
   );
 }
 
-function HighlightList({ items }: { items: string[] }) {
-  const keyTerms = ["Median Filter", "millis()", "Non-blocking", "safeDelay", "Hysteresis Control", "TMDB API", "Context", "localStorage"];
-
+function Paragraphs({ items }: { items: string[] }) {
   return (
-    <ul className="detail-highlight-list">
-      {items.map((item) => {
-        const isKey = keyTerms.some((term) => item.includes(term));
-        return (
-          <li className={isKey ? "is-key-highlight" : undefined} key={item}>
-            {item}
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
-
-function ParagraphList({ items }: { items: string[] }) {
-  return (
-    <div className="detail-learning-list">
+    <div className="doc-copy">
       {items.map((item) => (
         <p key={item}>{item}</p>
       ))}
@@ -61,21 +46,42 @@ function ParagraphList({ items }: { items: string[] }) {
   );
 }
 
-function ProblemList({ problems }: { problems: NonNullable<Project["problems"]> }) {
+function Problems({ problems }: { problems: NonNullable<Project["problems"]> }) {
   return (
-    <ul className="detail-card-list">
-      {problems.map((item, index) => (
-        <li key={item.title}>
-          <span>{String(index + 1).padStart(2, "0")}</span>
-          <div>
-            <p>
-              <strong>{item.title}</strong>
-            </p>
-            <p>문제: {item.problem}</p>
-            {item.cause ? <p>원인: {item.cause}</p> : null}
-            <p>해결: {item.solution}</p>
-            {item.result ? <p>결과: {item.result}</p> : null}
-          </div>
+    <div className="doc-problems">
+      {problems.map((item) => (
+        <article className="card doc-problem" key={item.title}>
+          <h3>{item.title}</h3>
+          <dl>
+            <dt className="tone-red">문제</dt>
+            <dd>{item.problem}</dd>
+            {item.cause ? (
+              <>
+                <dt className="tone-yellow">원인</dt>
+                <dd>{item.cause}</dd>
+              </>
+            ) : null}
+            <dt className="tone-green">해결</dt>
+            <dd>{item.solution}</dd>
+            {item.result ? (
+              <>
+                <dt className="tone-blue">결과</dt>
+                <dd>{item.result}</dd>
+              </>
+            ) : null}
+          </dl>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+function Tags({ tags, label }: { tags: string[]; label: string }) {
+  return (
+    <ul className="tag-row" aria-label={label}>
+      {tags.map((tag) => (
+        <li className="tag" key={tag}>
+          {tag}
         </li>
       ))}
     </ul>
@@ -84,278 +90,204 @@ function ProblemList({ problems }: { problems: NonNullable<Project["problems"]> 
 
 export function ProjectDetailPage() {
   const { slug } = useParams();
-  const projectIndex = projects.findIndex((item) => item.slug === slug);
-  const project = projects[projectIndex];
-  const previousProject = projectIndex > 0 ? projects[projectIndex - 1] : undefined;
-  const nextProject = projectIndex >= 0 && projectIndex < projects.length - 1 ? projects[projectIndex + 1] : undefined;
+  const index = projects.findIndex((item) => item.slug === slug);
+  const project = projects[index];
+  useDocumentTitle(project?.title ?? "프로젝트를 찾을 수 없음");
 
   if (!project) {
     return (
-      <main className="project-detail-page project-not-found">
-        <Link className="detail-back-link focus-ring" to="/">
-          <ArrowLeft size={16} aria-hidden="true" />
-          Back to Portfolio
-        </Link>
-        <h1>프로젝트를 찾을 수 없습니다.</h1>
-        <p>요청한 프로젝트 주소를 다시 확인해 주세요.</p>
+      <main className="page page--narrow">
+        <div className="card not-found">
+          <p className="tone-red">cat: ~/projects/{slug}: No such file or directory</p>
+          <p>요청한 프로젝트 주소를 다시 확인해 주세요.</p>
+          <Link to="/projects">› 프로젝트 목록으로</Link>
+        </div>
       </main>
     );
   }
 
-  const projectNumber = String(projectIndex + 1).padStart(2, "0");
-  const metaLine = [project.type, project.period, project.members].filter(Boolean).join(" · ");
-  const hasLinks = Boolean(project.githubUrl || project.deployUrl);
-  const hasDetailedSections = Boolean(
-    project.roleDescription ||
-      project.roles?.length ||
-      project.developmentGoal?.length ||
-      project.whyThisProject?.length ||
-      project.hardware?.length ||
-      project.hardwareDescription?.length ||
-      project.software?.length ||
-      project.stateSystem?.length ||
-      project.problems?.length ||
-      project.pageStructure?.length ||
-      project.userFlow?.length ||
-      project.limitations?.length ||
-      project.futureImprovements?.length,
-  );
+  const previous = index > 0 ? projects[index - 1] : undefined;
+  const next = index < projects.length - 1 ? projects[index + 1] : undefined;
+  const { demoUrl } = getProjectPreview(project);
+  const hasMedia = Boolean(project.media?.length);
+  const hasDetails = Boolean(project.roles?.length || project.problems?.length || project.hardware?.length || project.software?.length);
+  const info: [string, string][] = [
+    ["period", project.period],
+    ["members", teamLabel(project)],
+    ["type", project.type],
+    ["role", project.role ?? project.card.shortRole],
+  ];
+  if (project.award) info.push(["award", `${project.award}${project.awardDate ? ` · ${project.awardDate}` : ""}`]);
+  if (project.status) info.push(["status", project.status]);
 
   return (
-    <main className="project-detail-page detail-reference-layout">
-      <article className="detail-article">
-        <div className="detail-topbar">
-          <Link className="detail-back-link focus-ring" to="/">
-            <ArrowLeft size={16} aria-hidden="true" />
-            Back to Portfolio
+    <main className="page page--doc">
+      <nav className="crumbs" aria-label="위치">
+        <Link to="/projects">~/projects</Link>
+        <span aria-hidden="true">/</span>
+        <span>{project.slug}</span>
+      </nav>
+
+      <header className="doc-hero fade-up">
+        <p className="page-header__command">$ cat ~/projects/{project.slug}/README.md</p>
+        <p className="doc-hero__number">PROJECT {projectNumber(index)}</p>
+        <h1 className="doc-hero__title">
+          {project.title}
+          {project.englishTitle ? <span className="doc-hero__alt">{project.englishTitle}</span> : null}
+          {project.koreanTitle ? <span className="doc-hero__alt">{project.koreanTitle}</span> : null}
+        </h1>
+        <p className="doc-hero__subtitle">{project.subtitle}</p>
+        <div className="doc-hero__links">
+          {project.githubUrl ? (
+            <a className="chip" href={project.githubUrl} target="_blank" rel="noreferrer">
+              › GitHub
+            </a>
+          ) : null}
+          {project.deployUrl ? (
+            <a className="chip" href={project.deployUrl} target="_blank" rel="noreferrer">
+              › 서비스
+            </a>
+          ) : null}
+          {project.card.demoUrl ? (
+            <a className="chip" href={project.card.demoUrl} target="_blank" rel="noreferrer">
+              › 시연 영상
+            </a>
+          ) : null}
+        </div>
+      </header>
+
+      <div className="doc-media fade-up">
+        {hasMedia ? (
+          <MediaPlayer media={project.media ?? []} title={project.title} />
+        ) : demoUrl || project.card.thumbnail ? (
+          <a href={demoUrl ?? "#"} target="_blank" rel="noreferrer" className="doc-media__link" aria-label={`${project.title} 시연 영상 보기`}>
+            <ProjectThumb project={project} number={projectNumber(index)} showPlay={Boolean(demoUrl)} />
+          </a>
+        ) : (
+          <ProjectThumb project={project} number={projectNumber(index)} />
+        )}
+      </div>
+
+      <dl className="card info-grid">
+        {info.map(([key, value]) => (
+          <div key={key}>
+            <dt>{key}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <Tags tags={project.tags} label={`${project.title} 기술 스택`} />
+
+      <Section id="overview" title="Overview">
+        <Paragraphs items={[project.summary, project.description]} />
+      </Section>
+
+      {project.developmentGoal?.length ? (
+        <Section id="goal" title="Development Goal">
+          <Paragraphs items={project.developmentGoal} />
+        </Section>
+      ) : null}
+
+      {project.whyThisProject?.length ? (
+        <Section id="why" title="Why This Project">
+          <Paragraphs items={project.whyThisProject} />
+        </Section>
+      ) : null}
+
+      {project.roleDescription || project.roles?.length ? (
+        <Section id="role" title="My Role">
+          {project.roleDescription ? <Paragraphs items={[project.roleDescription]} /> : null}
+          {project.roles?.length ? <Numbered items={project.roles} /> : null}
+        </Section>
+      ) : null}
+
+      {project.hardware?.length || project.hardwareDescription?.length ? (
+        <Section id="hardware" title="Hardware">
+          {project.hardwareDescription?.length ? <Paragraphs items={project.hardwareDescription} /> : null}
+          {project.hardware?.length ? <Numbered items={project.hardware} /> : null}
+        </Section>
+      ) : null}
+
+      {project.software?.length ? (
+        <Section id="software" title="Software">
+          <Paragraphs items={project.software} />
+          {project.codeKeywords?.length ? <Tags tags={project.codeKeywords} label="핵심 코드 키워드" /> : null}
+        </Section>
+      ) : null}
+
+      <Section id="features" title="Features">
+        <Numbered items={project.features} />
+      </Section>
+
+      {project.pageStructure?.length ? (
+        <Section id="pages" title="Page Structure">
+          <Numbered items={project.pageStructure} />
+        </Section>
+      ) : null}
+
+      {project.userFlow?.length ? (
+        <Section id="flow" title="User Flow">
+          <Numbered items={project.userFlow} />
+        </Section>
+      ) : null}
+
+      {!hasDetails || project.showHighlights ? (
+        <Section id="highlights" title="Highlights">
+          <Numbered items={project.highlights} />
+        </Section>
+      ) : null}
+
+      {project.stateSystem?.length ? (
+        <Section id="state" title="State System">
+          <Numbered items={project.stateSystem} />
+        </Section>
+      ) : null}
+
+      {project.problems?.length ? (
+        <Section id="problems" title="Problems & Solutions">
+          <Problems problems={project.problems} />
+        </Section>
+      ) : null}
+
+      {project.limitations?.length ? (
+        <Section id="limits" title="Limitations">
+          <Paragraphs items={project.limitations} />
+        </Section>
+      ) : null}
+
+      <Section id="learnings" title="Learnings">
+        <Paragraphs items={project.learnings} />
+      </Section>
+
+      {project.futureImprovements?.length ? (
+        <Section id="future" title="Future Improvements">
+          <Numbered items={project.futureImprovements} />
+        </Section>
+      ) : null}
+
+      <nav className="doc-nav" aria-label="다른 프로젝트">
+        {previous ? (
+          <Link className="card doc-nav__card" to={`/projects/${previous.slug}`}>
+            <span className="tone-muted">‹ cd ../{previous.slug}</span>
+            <strong>{previous.title}</strong>
           </Link>
-        </div>
-
-        <header className="detail-hero-block">
-          <p className="detail-project-number">PROJECT {projectNumber}</p>
-          <h1>
-            {project.title}
-            {project.englishTitle ? <span>{project.englishTitle}</span> : null}
-            {project.koreanTitle ? <span>{project.koreanTitle}</span> : null}
-          </h1>
-          <p className="detail-hero-subtitle">{project.subtitle}</p>
-          <p className="detail-hero-meta">
-            {metaLine}
-            {project.status ? ` · ${project.status}` : ""}
-            {project.award ? ` · ${project.award}` : ""}
-            {project.awardDate ? ` · ${project.awardDate}` : ""}
-          </p>
-        </header>
-
-        <div className="detail-main-visual">
-          <ProjectMediaSlider media={project.media} fallbackVideoSrc={project.videoSrc} visualType={project.visualType} mockupText={project.mockupText} title={project.title} />
-        </div>
-
-        <div className="detail-action-row">
-          <div className="detail-title-summary">
-            <strong>{project.title}</strong>
-            <p>{project.summary}</p>
-          </div>
-          {hasLinks ? (
-            <div className="detail-link-buttons">
-              {project.githubUrl ? (
-                <a className="detail-pill-button focus-ring" href={project.githubUrl} target="_blank" rel="noreferrer">
-                  <GitBranch size={16} aria-hidden="true" />
-                  GitHub
-                </a>
-              ) : null}
-              {project.deployUrl ? (
-                <a className="detail-pill-button focus-ring" href={project.deployUrl} target="_blank" rel="noreferrer">
-                  <ExternalLink size={16} aria-hidden="true" />
-                  Demo
-                </a>
-              ) : null}
-            </div>
-          ) : null}
-        </div>
-
-        <div className="detail-tag-row" aria-label={`${project.title} 기술스택`}>
-          {project.tags.map((tag) => (
-            <span className="detail-tech-chip" key={tag}>
-              {tag}
-            </span>
-          ))}
-        </div>
-
-        <section className="detail-info-grid" aria-label="프로젝트 기본 정보">
-          <div>
-            <span>Period</span>
-            <strong>{project.period}</strong>
-          </div>
-          <div>
-            <span>Members</span>
-            <strong>{project.members}</strong>
-          </div>
-          <div>
-            <span>Type</span>
-            <strong>{project.type}</strong>
-          </div>
-          <div>
-            <span>Role</span>
-            <strong>{project.role ?? "Frontend 개발"}</strong>
-          </div>
-          {project.award ? (
-            <div>
-              <span>Award</span>
-              <strong>
-                {project.award}
-                {project.awardDate ? ` · ${project.awardDate}` : ""}
-              </strong>
-            </div>
-          ) : null}
-          {project.status ? (
-            <div>
-              <span>Status</span>
-              <strong>{project.status}</strong>
-            </div>
-          ) : null}
-          {hasLinks ? (
-            <div>
-              <span>Links</span>
-              <strong>{[project.githubUrl ? "GitHub" : "", project.deployUrl ? "Demo" : ""].filter(Boolean).join(" · ")}</strong>
-            </div>
-          ) : null}
-        </section>
-
-        <DetailSection eyebrow="PROJECT OVERVIEW" title="Overview">
-          <div className="detail-copy-block">
-            <p>{project.summary}</p>
-            <p>{project.description}</p>
-          </div>
-        </DetailSection>
-
-        {project.developmentGoal?.length ? (
-          <DetailSection eyebrow="DEVELOPMENT GOAL" title="Development Goal">
-            <ParagraphList items={project.developmentGoal} />
-          </DetailSection>
-        ) : null}
-
-        {project.whyThisProject?.length ? (
-          <DetailSection eyebrow="WHY THIS PROJECT" title="Why This Project">
-            <ParagraphList items={project.whyThisProject} />
-          </DetailSection>
-        ) : null}
-
-        {project.roleDescription || project.roles?.length ? (
-          <DetailSection eyebrow="MY ROLE" title="My Role">
-            {project.roleDescription ? (
-              <div className="detail-copy-block">
-                <p>{project.roleDescription}</p>
-              </div>
-            ) : null}
-            {project.roles?.length ? <DetailCardList items={project.roles} /> : null}
-          </DetailSection>
-        ) : null}
-
-        {project.hardware?.length || project.hardwareDescription?.length ? (
-          <DetailSection eyebrow="HARDWARE" title="Hardware">
-            {project.hardwareDescription?.length ? <ParagraphList items={project.hardwareDescription} /> : null}
-            {project.hardware?.length ? <DetailCardList items={project.hardware} /> : null}
-          </DetailSection>
-        ) : null}
-
-        {project.software?.length ? (
-          <DetailSection eyebrow="SOFTWARE" title="Software">
-            <ParagraphList items={project.software} />
-            {project.codeKeywords?.length ? (
-              <div className="detail-tag-row" aria-label={`${project.title} core code keywords`}>
-                {project.codeKeywords.map((keyword) => (
-                  <span className="detail-tech-chip" key={keyword}>
-                    {keyword}
-                  </span>
-                ))}
-              </div>
-            ) : null}
-          </DetailSection>
-        ) : null}
-
-        <DetailSection eyebrow="WHAT I BUILT" title="Features">
-          <DetailCardList items={project.features} />
-        </DetailSection>
-
-        {project.pageStructure?.length ? (
-          <DetailSection eyebrow="PAGE STRUCTURE" title="Page Structure">
-            <DetailCardList items={project.pageStructure} />
-          </DetailSection>
-        ) : null}
-
-        {project.userFlow?.length ? (
-          <DetailSection eyebrow="USER FLOW" title="User Flow">
-            <DetailCardList items={project.userFlow} />
-          </DetailSection>
-        ) : null}
-
-        {!hasDetailedSections || project.showHighlights ? (
-          <DetailSection eyebrow="IMPLEMENTATION POINTS" title="Highlights">
-            <HighlightList items={project.highlights} />
-          </DetailSection>
-        ) : null}
-
-        {project.stateSystem?.length ? (
-          <DetailSection eyebrow="STATE SYSTEM" title="State System">
-            <DetailCardList items={project.stateSystem} />
-          </DetailSection>
-        ) : null}
-
-        {project.problems?.length ? (
-          <DetailSection eyebrow="PROBLEMS & SOLUTIONS" title="Problems & Solutions">
-            <ProblemList problems={project.problems} />
-          </DetailSection>
-        ) : null}
-
-        {project.limitations?.length ? (
-          <DetailSection eyebrow="LIMITATIONS" title="Limitations">
-            <ParagraphList items={project.limitations} />
-          </DetailSection>
-        ) : null}
-
-        <DetailSection eyebrow="RETROSPECTIVE" title="Learnings">
-          <ParagraphList items={project.learnings} />
-        </DetailSection>
-
-        {project.futureImprovements?.length ? (
-          <DetailSection eyebrow="FUTURE IMPROVEMENTS" title="Future Improvements">
-            <DetailCardList items={project.futureImprovements} />
-          </DetailSection>
-        ) : null}
-
-        <DetailSection eyebrow="TECH STACK" title="Tech Stack">
-          <div className="detail-tag-row" aria-label={`${project.title} 기술스택`}>
-            {project.tags.map((tag) => (
-              <span className="detail-tech-chip" key={tag}>
-                {tag}
-              </span>
-            ))}
-          </div>
-        </DetailSection>
-
-        <nav className="detail-bottom-nav" aria-label="프로젝트 상세 이동">
-          <Link className="detail-bottom-card detail-bottom-home focus-ring" to="/">
-            <span>Back</span>
-            <strong>Portfolio 메인으로</strong>
+        ) : (
+          <span />
+        )}
+        <Link className="card doc-nav__card is-center" to="/projects">
+          <span className="tone-muted">ls ~/projects</span>
+          <strong>전체 목록</strong>
+        </Link>
+        {next ? (
+          <Link className="card doc-nav__card is-end" to={`/projects/${next.slug}`}>
+            <span className="tone-muted">cd ../{next.slug} ›</span>
+            <strong>{next.title}</strong>
           </Link>
-          {previousProject ? (
-            <Link className="detail-bottom-card focus-ring" to={`/projects/${previousProject.slug}`}>
-              <span>Previous Project</span>
-              <strong>{previousProject.title}</strong>
-            </Link>
-          ) : null}
-          {nextProject ? (
-            <Link className="detail-bottom-card focus-ring" to={`/projects/${nextProject.slug}`}>
-              <span>Next Project</span>
-              <strong>
-                {nextProject.title}
-                <ArrowRight size={16} aria-hidden="true" />
-              </strong>
-            </Link>
-          ) : null}
-        </nav>
-      </article>
+        ) : (
+          <span />
+        )}
+      </nav>
     </main>
   );
 }
