@@ -30,6 +30,6 @@ export const experiences: ExperienceItem[] = [
       "특수동물 보호자를 위한 AI 진단 및 위치 기반 병원 추천 아이디어로 솜커톤에서 우수상을 수상했습니다.",
       "레어픽은 아이디어톤 성격의 프로젝트이므로 실제 완성 코드나 배포 링크는 없습니다.",
     ],
-    tags: ["Award", "Ideathon", "RarePick", "Gemini API", "Kakao Maps API"],
+    tags: ["Award", "Ideathon", "RarePick", "Service Planning", "Wireframe"],
   },
 ];

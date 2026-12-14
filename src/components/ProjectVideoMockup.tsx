@@ -10,6 +10,7 @@ type ProjectVideoMockupProps = {
   alt?: string;
   title?: string;
   visualType?: ProjectVisualType;
+  mockupText?: Project["mockupText"];
 };
 
 const mockupCopy = {
@@ -45,7 +46,16 @@ const mockupCopy = {
   },
 } satisfies Record<ProjectVisualType, { label: string; detail: string; extra: string }>;
 
-export function ProjectVideoMockup({ project, videoSrc, imageSrc, poster, alt, title, visualType }: ProjectVideoMockupProps) {
+export function ProjectVideoMockup({
+  project,
+  videoSrc,
+  imageSrc,
+  poster,
+  alt,
+  title,
+  visualType,
+  mockupText,
+}: ProjectVideoMockupProps) {
   const resolvedTitle = title ?? project?.title ?? "Project";
   const resolvedVisualType = visualType ?? project?.visualType ?? "rewind";
   const previewMedia = project?.media?.[0];
@@ -81,7 +91,7 @@ export function ProjectVideoMockup({ project, videoSrc, imageSrc, poster, alt, t
     return <img className="project-video" src={resolvedImageSrc} alt={resolvedAlt ?? `${resolvedTitle} project preview image`} />;
   }
 
-  const copy = mockupCopy[resolvedVisualType];
+  const copy = mockupText ?? project?.mockupText ?? mockupCopy[resolvedVisualType];
 
   return (
     <div className={`project-video-mockup mockup-${resolvedVisualType}`} role="img" aria-label={`${resolvedTitle} video placeholder`}>

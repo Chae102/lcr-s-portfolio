@@ -9,10 +9,11 @@ type ProjectMediaSliderProps = {
   media?: ProjectMedia[];
   fallbackVideoSrc?: string;
   visualType?: Project["visualType"];
+  mockupText?: Project["mockupText"];
   title: string;
 };
 
-export function ProjectMediaSlider({ media, fallbackVideoSrc, visualType, title }: ProjectMediaSliderProps) {
+export function ProjectMediaSlider({ media, fallbackVideoSrc, visualType, mockupText, title }: ProjectMediaSliderProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const items = useMemo<ProjectMedia[]>(() => {
     if (media?.length) {
@@ -33,7 +34,7 @@ export function ProjectMediaSlider({ media, fallbackVideoSrc, visualType, title 
   }, [fallbackVideoSrc, media, title]);
 
   if (!items.length) {
-    return <ProjectVideoMockup title={title} visualType={visualType} />;
+    return <ProjectVideoMockup title={title} visualType={visualType} mockupText={mockupText} />;
   }
 
   const currentItem = items[currentIndex] ?? items[0];

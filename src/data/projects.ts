@@ -54,11 +54,299 @@ export type Project = {
   videoPoster?: string;
   videoGallery?: string[];
   visualType: ProjectVisualType;
+  /** 영상이 없을 때 보이는 자리 표시 화면의 문구. 없으면 visualType 기본 문구를 씁니다. */
+  mockupText?: { label: string; detail: string; extra: string };
   githubUrl?: string;
   deployUrl?: string;
 };
 
 export const projects: Project[] = [
+  {
+    slug: "campus-loan",
+    title: "빌려드립니다",
+    englishTitle: "Campus Loan",
+    subtitle: "동양미래대학교 총학생회 물품 대여 관리 시스템",
+    type: "팀 프로젝트 · 실서비스",
+    period: "2026.11 ~ 2026.12",
+    members: "2명",
+    role: "Backend · Infra",
+    roleDescription:
+      "백엔드와 인프라를 맡아 저장소 초기 설정부터 DB·API 설계, 대여·반납·운영 정책 구현, 외부 API 연동, AWS 배포까지 진행했습니다. 프론트엔드는 팀원이 맡았습니다.",
+    roles: [
+      "저장소 초기 설정과 협업 규칙, CI 구성",
+      "Spring Boot 프로젝트 설정, DB 스키마 마이그레이션(Flyway)과 엔티티 설계",
+      "학생 대여 신청 API, 관리자 승인·대여·반납 API",
+      "관리자 물품·고유번호·사진, 학생 이용 제한, 운영 설정·공휴일, 임원·계정 관리 API",
+      "관리자 로그인·권한·CSRF 보안 설정과 로그인 시도 제한",
+      "SOLAPI 문자 발송, 반납·연체 안내 예약, Google Sheets 당직표 연동",
+      "관리자 대시보드·통계·작업 이력 API",
+      "AWS EC2에 Docker Compose·Nginx·HTTPS로 운영 배포",
+    ],
+    tags: [
+      "Java 17",
+      "Spring Boot",
+      "Spring Security",
+      "Spring Data JPA",
+      "Flyway",
+      "MySQL",
+      "JUnit 5",
+      "Testcontainers",
+      "Docker Compose",
+      "Nginx",
+      "AWS EC2",
+      "GitHub Actions",
+    ],
+    cardTags: ["Spring Boot", "MySQL", "Docker Compose", "AWS EC2", "Nginx"],
+    summary:
+      "Google Forms와 스프레드시트로 하던 총학생회 물품 대여 업무를 하나의 웹사이트로 통합한 시스템입니다.",
+    description:
+      "학생은 로그인 없이 대여 가능한 물품을 확인하고 신청하며, 총학생회 임원은 승인, 고유번호 배정, 반납, 연체, 재고, 운영 일정, 이용 통계를 한곳에서 관리합니다. 운영시간, 공휴일, 시험기간, 재고, 이용 제한을 서버가 확인해 신청 가능 여부를 바로 안내합니다.",
+    features: [
+      "품목별 잔여 수량과 대여 가능 여부 확인",
+      "로그인 없는 대여 신청과 반납 기한 안내",
+      "임원 정보를 노출하지 않는 당직자 전화 연결",
+      "관리자 신청 승인, 고유번호 배정, 보증금·학생증 수령 확인",
+      "반납 처리, 재고 복구, 연체 판정과 정정",
+      "연체 3회 누적 시 자동 이용 제한과 관리자 해제",
+      "기간·품목·요일·시간대별 이용 통계",
+      "승인·반납 안내·연체 문자 자동 발송",
+      "공공데이터포털 특일 정보 API로 공휴일 자동 휴무",
+    ],
+    highlights: [
+      "실제 총학생회 운영 업무를 대체하기 위해 만든 실서비스입니다.",
+      "관리자 동시 승인 상황을 동시성 테스트로 검증했습니다.",
+      "Docker Compose, Nginx, Let's Encrypt로 HTTPS 운영 환경을 직접 구성했습니다.",
+    ],
+    showHighlights: true,
+    learnings: [
+      "실제 운영 규칙(운영시간, 시험기간, 연체 제한)을 서버 검증 로직으로 옮기면서 정책을 코드로 표현하는 방법을 배웠습니다.",
+      "여러 관리자가 동시에 같은 물품을 승인하는 상황을 테스트로 재현하며 동시성 문제를 다뤄 봤습니다.",
+      "개발부터 서버 구성, HTTPS 적용, 배포까지 직접 하며 서비스를 운영 가능한 상태로 만드는 과정을 경험했습니다.",
+    ],
+    media: [
+      {
+        type: "youtube",
+        src: "https://youtu.be/msQ9DK5V0uQ",
+        alt: "빌려드립니다 시연 영상",
+        caption: "빌려드립니다 시연 영상",
+      },
+    ],
+    visualType: "dashboard",
+    githubUrl: "https://github.com/dmu-loan/campus-loan",
+    deployUrl: "https://dmu-loan.duckdns.org",
+  },
+  {
+    slug: "oreum",
+    title: "오름",
+    englishTitle: "Oreum",
+    subtitle: "AI 기반 복지 절벽 탐지 · 자립경로 시뮬레이터",
+    type: "공모전 팀 프로젝트",
+    period: "2026.11 ~ 2026.12",
+    members: "3명",
+    role: "기획 · 데이터 분석 · 풀스택 개발",
+    roleDescription:
+      "기획부터 데이터 수집·분석, 계산 엔진, 웹 앱과 관리자 화면 개발, AI 규칙 변환 파이프라인, 배포, 발표까지 맡았습니다.",
+    roles: [
+      "서비스 기획과 발표",
+      "복지 제도·고시 데이터 수집과 pandas 기반 분석",
+      "복지 혜택 계산 엔진 개발 (JavaScript·Python 두 엔진 결과 자동 비교)",
+      "가구용 웹 앱과 지자체 담당자용 관리자 화면 개발",
+      "복지로 원문을 계산 규칙으로 바꾸는 AI(GPT-5) 변환 파이프라인",
+      "Supabase 인증·DB 구성과 Vercel 배포",
+    ],
+    tags: [
+      "React",
+      "Vite",
+      "React Router",
+      "Chart.js",
+      "Python",
+      "pandas",
+      "OpenAI API",
+      "Supabase",
+      "GitHub Actions",
+      "Vercel",
+    ],
+    cardTags: ["React", "Python", "pandas", "OpenAI API", "Supabase"],
+    summary:
+      "복지를 받는 가구가 소득이 늘 때 실제로 쓸 수 있는 돈이 어떻게 바뀌는지 미리 보여 주는 웹 서비스입니다.",
+    description:
+      "사는 곳, 가족, 월급만 넣으면 지금 받을 수 있는 복지, 생활비가 줄어드는 소득 구간(복지 절벽), 끊기는 혜택과 이유를 한 화면에서 보여 줍니다. 2026 사회보장 데이터를 활용한 AI 혁신 아이디어 경진대회 출품작입니다.",
+    features: [
+      "가구 정보 입력만으로 받을 수 있는 복지와 금액 계산",
+      "소득 변화에 따른 생활비 그래프와 복지 절벽 구간 표시",
+      "혜택마다 '왜 이 금액?' 계산 단계 안내",
+      "입력값을 서버로 보내지 않고 브라우저 안에서만 계산",
+      "AI가 만든 규칙 초안을 담당자가 원문과 비교해 승인",
+      "매일 공공데이터 API로 바뀐 제도와 새 고시 확인",
+      "로그인 없이 공개된 데이터 분석 화면",
+    ],
+    highlights: [
+      "대표 가구 12가지 경우를 소득 1만 원 단위로 계산해 모든 경우에서 복지 절벽을 찾았습니다.",
+      "같은 계산을 Python과 JavaScript 두 엔진으로 돌려 테스트 가구에서 결과가 같은지 자동으로 검사합니다.",
+      "AI가 만든 규칙은 사람이 승인해야만 계산에 들어가도록 설계했습니다.",
+    ],
+    showHighlights: true,
+    learnings: [
+      "공공데이터와 법령 원문을 계산 가능한 규칙으로 바꾸려면 근거와 기준일을 함께 기록해야 한다는 점을 배웠습니다.",
+      "AI 결과를 그대로 쓰지 않고 사람이 검수하는 흐름을 넣어야 서비스의 신뢰도를 지킬 수 있다는 점을 느꼈습니다.",
+    ],
+    media: [
+      {
+        type: "youtube",
+        src: "https://youtu.be/X3fH_7oZhvk",
+        alt: "오름 시연 영상",
+        caption: "오름 시연 영상",
+      },
+    ],
+    visualType: "dashboard",
+    githubUrl: "https://github.com/oreum-welfare/oreum",
+    deployUrl: "https://oreum-theta.vercel.app",
+  },
+  {
+    slug: "pebble",
+    title: "Pebble",
+    koreanTitle: "페블",
+    subtitle: "Category → Milestone → Task 계층형 여정 관리 투두리스트",
+    type: "UMC 팀 프로젝트",
+    period: "2026.06 ~ 2026.08",
+    members: "프론트엔드 4명 · 백엔드 6명",
+    role: "Frontend 개발",
+    roleDescription:
+      "프론트엔드 팀원으로 랜딩 페이지와 설정 페이지를 맡았고, 인증·캘린더·리포트·설정 등 앱 전반의 다크모드 적용과 공통 컴포넌트 스타일 정리를 진행했습니다.",
+    roles: [
+      "랜딩 페이지와 설정 페이지 구현",
+      "인증, 캘린더, 설정, 월말 리포트 화면 다크모드 적용",
+      "모달 버튼과 공통 컴포넌트 색상·상태 스타일 통일",
+      "카테고리·마일스톤 화면 디자인 수정",
+    ],
+    tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "Zustand", "Axios", "Chart.js", "Vitest", "GitHub Actions"],
+    cardTags: ["React", "TypeScript", "Tailwind CSS", "Zustand", "Axios"],
+    summary:
+      "할 일과 중요 일정을 Category, Milestone, Task 세 단계로 나눠, 지금 하는 일이 어떤 목표의 일부인지 한눈에 보여 주는 투두리스트 서비스입니다.",
+    description:
+      "여러 일정을 동시에 관리하는 대학생과 취준생을 위해, 오늘 할 일은 가볍게 나열하고 프로젝트별 마일스톤은 캘린더에 독립된 이정표로 보여 줍니다. 필요한 카테고리만 친구와 공유할 수 있습니다.",
+    features: [
+      "Category, Milestone, Task 조회·생성·수정·삭제",
+      "월간 캘린더 기반 일정 표시",
+      "친구 검색, 요청, 수락과 공개 캘린더 조회",
+      "월간 활동 통계와 요약 이미지를 만드는 월말 리포트",
+      "알림, 화면, 계정 설정",
+      "라이트·다크 모드",
+    ],
+    highlights: [
+      "프론트엔드 저장소에서 가장 많은 커밋을 남겼습니다.",
+      "디자인 토큰을 기준으로 라이트·다크 모드를 앱 전체에 일관되게 적용했습니다.",
+      "PR마다 타입 검사, 린트, 테스트, 빌드를 자동으로 검증하는 흐름에서 협업했습니다.",
+    ],
+    showHighlights: true,
+    learnings: [
+      "디자인 토큰으로 색을 관리하면 다크모드처럼 앱 전체에 걸친 변경을 안전하게 할 수 있다는 점을 배웠습니다.",
+      "여러 명이 같은 저장소에서 작업하며 브랜치 전략, PR 리뷰, 충돌 해결을 경험했습니다.",
+    ],
+    visualType: "rewind",
+    mockupText: {
+      label: "TODO / CALENDAR",
+      detail: "Category → Milestone → Task",
+      extra: "UMC Team Project",
+    },
+    githubUrl: "https://github.com/umc-pebble/Pebble-Frontend",
+    deployUrl: "https://pebble-frontend-six.vercel.app",
+  },
+  {
+    slug: "tireon",
+    title: "TIREON",
+    koreanTitle: "티레온",
+    subtitle: "현대자동차 Pleos Connect 차량 데이터 기반 운전 코칭 앱",
+    type: "공모전 팀 프로젝트",
+    period: "2026.11",
+    members: "3명",
+    role: "기획 · QA · 버그 수정",
+    roleDescription:
+      "공모전 기획서와 제출 문서를 작성하고, 코드 검토와 에뮬레이터 검증을 맡았습니다. 후진 판정과 실시간 코칭 안내 오류를 수정하고 제출용 APK 정리를 진행했습니다.",
+    roles: [
+      "공모전 기획서·제출 문서 작성",
+      "코드 검토와 에뮬레이터 검증",
+      "후진 판정과 실시간 코칭 안내 오류 수정",
+      "제출용 README 정리와 릴리스 APK 파일명 정리",
+    ],
+    tags: ["Kotlin", "Android Automotive OS", "Pleos Connect SDK", "Gradle", "GitHub Actions"],
+    cardTags: ["Kotlin", "Android Automotive", "Pleos Connect SDK"],
+    summary:
+      "차량 신호로 운전 습관을 분석하고, 음성과 화면으로 개선 방향을 알려 주는 초보 운전자용 코칭 서비스입니다.",
+    description:
+      "Pleos Connect 플랫폼에서 속도, 기어, 조향각, 브레이크, 방향지시등 신호를 모아 급가속, 급제동, 급조향, 방향지시등 누락 같은 운전 행동을 찾습니다. 공터 연습 미션은 실시간 음성으로 코칭하고, 실제 도로 주행은 기록한 뒤 정차 후 리포트로 보여 줍니다.",
+    features: [
+      "차량 신호를 0.1초 간격으로 수집",
+      "급가속·급제동·급조향·방향지시등 누락 감지와 점수 계산",
+      "연습 미션 실시간 음성(TTS) 코칭",
+      "주행 기록과 정차 후 리포트",
+      "받지 못한 신호는 '측정 불가'로 남겨 나머지 신호로 계속 수집",
+    ],
+    highlights: [
+      "실제 차량용 플랫폼(Android Automotive OS) 위에서 동작하는 앱을 다뤘습니다.",
+      "기획 문서부터 검증, 버그 수정, 제출 빌드까지 공모전 제출 과정 전체에 참여했습니다.",
+    ],
+    showHighlights: true,
+    learnings: [
+      "차량 데이터처럼 값이 빠지거나 지원되지 않는 신호가 있는 환경에서는 예외 상황을 먼저 정의해야 한다는 점을 배웠습니다.",
+      "에뮬레이터 검증으로 실제 차량 없이도 판정 로직의 오류를 찾아내는 방법을 익혔습니다.",
+    ],
+    visualType: "rewind",
+    mockupText: {
+      label: "VEHICLE DATA COACHING",
+      detail: "Speed / Brake / Steering",
+      extra: "Pleos Connect",
+    },
+    githubUrl: "https://github.com/TIREON1/TIREON",
+  },
+  {
+    slug: "battle-kart",
+    title: "LED 타일 카트 배틀 아레나",
+    englishTitle: "Autonomous Battle Kart",
+    subtitle: "6×6 LED 바닥 위에서 자율주행 카트 두 대가 대결하는 IoT 게임",
+    type: "IoT 프로젝트",
+    period: "2026.12",
+    members: "개인",
+    role: "하드웨어 · 펌웨어 · 게임 서버 · 웹 모니터링",
+    roleDescription:
+      "카트 펌웨어, 라즈베리파이 게임 서버, ESP32 바닥 LED 컨트롤러, 웹 모니터링 화면까지 시스템 전체를 구현했습니다.",
+    roles: [
+      "Arduino 카트 펌웨어: 자이로 직진, 컬러센서로 칸 경계 감지, 다음 칸 선택 알고리즘",
+      "Raspberry Pi 게임 서버: 점수 계산, 공격 판정, 칸 예약으로 충돌 방지, 맵 생성·리셋",
+      "ESP32 + WS2812B 551개로 바닥 LED 제어",
+      "맵·점수·로그를 실시간으로 보는 웹 모니터링 화면",
+    ],
+    tags: ["Arduino", "C++", "Raspberry Pi", "Python", "ESP32", "WS2812B", "Bluetooth", "Wi-Fi TCP"],
+    cardTags: ["Arduino", "Raspberry Pi", "ESP32", "Python"],
+    summary:
+      "라즈베리파이 서버가 맵과 점수를 관리하고, 카트는 서버가 보낸 맵을 보고 스스로 다음 칸을 정해 점수 칸을 차지하고 서로 공격하는 대전 게임입니다.",
+    description:
+      "카트 A·B는 Arduino Uno로 움직이고 블루투스로 게임 서버와 통신합니다. 바닥 LED는 ESP32가 Wi-Fi로 명령을 받아 칸 색으로 점수를 표시하고, 노트북 브라우저에서 경기 상황을 실시간으로 볼 수 있습니다.",
+    features: [
+      "자이로로 방향을 유지하며 한 칸씩 이동",
+      "주변 칸 점수를 비교하고, 없으면 BFS로 가장 가까운 점수 칸 탐색",
+      "서버 칸 예약으로 두 카트 충돌 방지",
+      "직선 2칸 사거리 공격과 서버 명중 판정",
+      "함정, 터널, 맵 리셋 등 게임 규칙",
+      "PING/PONG으로 연결 유지와 블루투스 재연결",
+    ],
+    highlights: [
+      "카트, 서버, LED 바닥, 웹 화면 네 가지 장치를 블루투스와 Wi-Fi로 연결한 분산 시스템입니다.",
+      "배터리가 닳아 느려지면 이동 시간을 자동으로 늘리는 보정 로직을 넣었습니다.",
+    ],
+    showHighlights: true,
+    learnings: [
+      "센서 값이 환경(그늘, 배터리 상태)에 따라 바뀌기 때문에 보정과 예외 처리가 중요하다는 점을 배웠습니다.",
+      "여러 장치가 주고받는 메시지 규칙을 먼저 정해 두면 디버깅이 훨씬 쉬워진다는 점을 느꼈습니다.",
+    ],
+    visualType: "rewind",
+    mockupText: {
+      label: "IOT BATTLE ARENA",
+      detail: "Arduino / Raspberry Pi / ESP32",
+      extra: "6×6 LED Floor",
+    },
+    githubUrl: "https://github.com/Chae102/autonomous-battle-kart",
+  },
   {
     slug: "rewind",
     title: "REWIND",
@@ -310,45 +598,6 @@ export const projects: Project[] = [
     visualType: "robot",
   },
   {
-    slug: "seogaro",
-    title: "서가로",
-    subtitle: "주변 도서관의 대출 가능 여부를 연결하는 O2O 독서 플랫폼",
-    type: "개인 프로젝트",
-    period: "2026.06",
-    members: "개인",
-    role: "서비스 기획 및 Frontend 개발",
-    status: "프로젝트 기획중",
-    tags: ["React", "TypeScript", "Vite", "Tailwind CSS"],
-    summary:
-      "사용자가 책을 검색하면 주변 도서관의 대출 가능 여부를 확인하고, 실제 도서관 방문으로 이어지도록 돕는 O2O 독서 플랫폼입니다.",
-    description:
-      "온라인 도서 검색 경험을 오프라인 도서관 방문으로 연결하는 흐름과 Reading Passport 스탬프 시스템을 중심으로 기획한 서비스입니다.",
-    features: [
-      "도서 검색",
-      "주변 도서관 정보 확인",
-      "실시간 도서관 재고 확인",
-      "Reading Passport 스탬프 시스템",
-      "독서 경험 기반 서비스 흐름 설계",
-    ],
-    highlights: [
-      "온라인 추천을 오프라인 방문으로 연결하는 O2O 서비스 기획",
-      "도서관 방문 경험을 게임화하는 Reading Passport 아이디어",
-      "React와 TypeScript 기반 웹앱 구조 설계",
-    ],
-    learnings: [
-      "서비스 기획 단계에서 사용자가 실제로 행동하게 만드는 흐름이 중요하다는 점을 배웠습니다.",
-      "기능보다 서비스의 목적과 사용자 경험이 먼저 정리되어야 한다는 점을 느꼈습니다.",
-    ],
-    media: [
-      {
-        type: "image",
-        src: "/images/seogaro.png",
-        alt: "서가로 프로젝트 미리보기 이미지",
-      },
-    ],
-    visualType: "seogaro",
-  },
-  {
     slug: "rarepick",
     title: "RarePick",
     koreanTitle: "레어픽",
@@ -356,35 +605,22 @@ export const projects: Project[] = [
     type: "Team Ideathon Project",
     period: "2026.05",
     members: "팀 프로젝트",
-    role: "백엔드 역할 / 기획 참여",
+    role: "서비스 기획 / 와이어프레임",
     roleDescription:
-      "저는 RarePick 프로젝트에서 백엔드 쪽 역할을 맡아 서비스 기능 흐름에 필요한 데이터 구조와 API 흐름을 고민했으며, 팀원들과 함께 서비스 기획에도 참여했습니다. 특히 사용자가 증상을 입력한 뒤 AI 진단 결과를 받고, 위치 기반 병원 추천으로 이어지는 전체 흐름이 자연스럽게 연결될 수 있도록 기능 구조를 정리하는 데 집중했습니다.",
+      "RarePick은 아이디어톤 프로젝트로, 개발 없이 기획과 와이어프레임까지 진행했습니다. 팀원들과 함께 특수동물 보호자의 문제를 정의하고, 증상 입력부터 AI 진단 결과 확인, 위치 기반 병원 추천까지 이어지는 서비스 흐름을 화면 단위로 정리했습니다.",
     roles: [
-      "백엔드 역할 담당",
-      "서비스 기획 참여",
       "사용자 문제 정의 참여",
-      "특수동물 증상 입력 → AI 진단 → 병원 추천으로 이어지는 기능 흐름 정리",
-      "서비스에 필요한 데이터 구조 고민",
-      "API 요청 및 응답 흐름 설계 방향 정리",
-      "AI 진단 결과와 병원 추천 기능이 자연스럽게 연결되도록 구조 설계",
-      "팀원들과 함께 발표 자료 및 서비스 흐름 정리",
-      "아이디어톤 발표를 위한 핵심 기능과 차별점 정리 참여",
+      "특수동물 증상 입력 → AI 진단 → 병원 추천으로 이어지는 서비스 흐름 정리",
+      "주요 화면 와이어프레임 구성",
+      "AI 진단 결과와 병원 추천이 끊기지 않도록 화면 간 연결 흐름 설계",
+      "아이디어톤 발표를 위한 핵심 기능과 차별점 정리",
     ],
     award: "솜커톤 우수상",
     awardDate: "2026.05.14",
-    tags: [
-      "Ideathon",
-      "Backend",
-      "Service Planning",
-      "Gemini API",
-      "Kakao Maps API",
-      "API Flow",
-      "Data Structure",
-      "Presentation",
-    ],
-    cardTags: ["Gemini API", "Kakao Maps API", "Backend", "Service Planning"],
+    tags: ["Ideathon", "Service Planning", "Wireframe", "User Flow", "Presentation"],
+    cardTags: ["Ideathon", "Service Planning", "Wireframe", "User Flow"],
     summary:
-      "특수동물 보호자를 위한 AI 기반 진단 및 위치 기반 병원 추천 서비스 아이디어톤 프로젝트입니다.",
+      "특수동물 보호자를 위한 AI 기반 진단 및 위치 기반 병원 추천 서비스를 기획하고 와이어프레임으로 구체화한 아이디어톤 프로젝트입니다.",
     description:
       "강아지나 고양이에 비해 특수동물은 관련 정보가 부족하고, 진료 가능한 병원을 찾기 어렵다는 문제가 있습니다. RarePick은 사용자가 반려 특수동물의 종류와 증상을 입력하면 AI가 증상 정보를 분석하고, 위치 기반으로 특수동물 진료가 가능한 병원을 추천하는 서비스 흐름을 기획한 프로젝트입니다.",
     features: [
@@ -400,7 +636,7 @@ export const projects: Project[] = [
     highlights: [
       "특수동물 보호자라는 명확한 타깃: 기존 반려동물 서비스는 대부분 강아지와 고양이를 중심으로 구성되어 있습니다. RarePick은 정보 접근성이 낮은 특수동물 보호자를 대상으로 문제를 정의했다는 점에서 차별성을 가졌습니다.",
       "AI 진단과 병원 추천의 연결: 사용자가 증상을 입력하면 AI가 기본적인 증상 정보를 분석하고, 그 결과를 바탕으로 병원 추천 흐름까지 이어지도록 기획했습니다.",
-      "백엔드 관점의 기능 흐름 정리: 증상 입력 데이터, AI 진단 결과, 병원 추천 정보가 자연스럽게 연결될 수 있도록 요청과 응답 흐름을 고민했습니다. 아이디어톤 프로젝트였기 때문에 완성된 백엔드 구현보다는 서비스가 실제로 동작하기 위한 데이터 흐름과 기능 구조를 정리하는 데 집중했습니다.",
+      "와이어프레임으로 흐름 검증: 개발에 들어가기 전에 주요 화면을 와이어프레임으로 그려 증상 입력, AI 진단 결과, 병원 추천 화면이 자연스럽게 이어지는지 확인했습니다.",
     ],
     showHighlights: true,
     problems: [
@@ -417,19 +653,18 @@ export const projects: Project[] = [
       {
         title: "기능 간 연결 흐름 설계",
         problem: "AI 진단 결과와 병원 추천 기능이 따로 분리되면 사용자 경험이 끊길 수 있습니다.",
-        solution: "백엔드 관점에서 증상 입력, AI 분석 결과, 병원 추천 데이터가 하나의 흐름으로 이어지도록 구조를 고민했습니다.",
+        solution: "증상 입력, AI 분석 결과, 병원 추천 화면이 하나의 흐름으로 이어지도록 와이어프레임에서 화면 간 연결을 설계했습니다.",
       },
     ],
     limitations: [
-      "아이디어톤 프로젝트로 실제 서비스 개발보다는 기획과 프로토타입 중심으로 진행되었습니다.",
-      "백엔드 기능은 완성된 서버 구현보다는 기능 흐름과 API 구조 구상 중심으로 참여했습니다.",
+      "아이디어톤 프로젝트로 기획과 와이어프레임까지만 진행했고, 실제 개발과 배포는 하지 않았습니다.",
       "AI 진단 결과의 정확성을 높이기 위해서는 신뢰도 높은 데이터와 전문가 검증이 필요합니다.",
       "병원 데이터의 최신성과 진료 가능 여부 확인이 중요합니다.",
       "실제 서비스화 시 의료 정보 제공 범위에 대한 검토가 필요합니다.",
     ],
     learnings: [
       "RarePick 프로젝트를 통해 짧은 시간 안에 사용자 문제를 정의하고, 해결 방법을 서비스 흐름으로 구체화하는 경험을 할 수 있었습니다.",
-      "특히 백엔드 역할을 맡으면서 단순히 화면에 보이는 기능뿐만 아니라, 사용자가 입력한 데이터가 어떤 흐름으로 처리되고 어떤 결과로 이어져야 하는지 고민할 수 있었습니다.",
+      "와이어프레임을 그리면서 화면에 보이는 기능뿐만 아니라, 사용자가 입력한 정보가 어떤 단계를 거쳐 어떤 결과로 이어져야 하는지 고민할 수 있었습니다.",
       "또한 AI API와 지도 API가 각각 따로 존재하는 기능이 아니라, 사용자의 문제 해결 과정 안에서 자연스럽게 연결되어야 한다는 점을 배웠습니다.",
       "아이디어톤을 진행하며 기획, 기능 구조 정리, 발표 준비를 함께 경험했고, 팀원들과 제한된 시간 안에 결과물을 만들어가는 협업의 중요성을 느꼈습니다.",
     ],
