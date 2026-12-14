@@ -1,1 +1,67 @@
-# lcr-s-portfolio
+# 이채린 포트폴리오
+
+풀스택 개발자 이채린의 포트폴리오 웹사이트입니다.
+
+**배포 주소:** https://lcr-s-portfolio.vercel.app
+
+<!-- 메인 화면 캡처를 docs/preview.png로 저장한 뒤 아래 줄의 주석을 풀어 주세요. -->
+<!-- ![메인 화면](docs/preview.png) -->
+
+## 소개
+
+- 활동과 수상 경험, 프로젝트, 기술 스택, 연락처를 한 페이지에서 볼 수 있습니다.
+- 프로젝트마다 상세 페이지(`/projects/:slug`)가 있어 기능, 문제 해결 과정, 배운 점, 시연 영상을 볼 수 있습니다.
+- 콘텐츠는 `src/data`의 데이터 파일로 관리해서 컴포넌트를 고치지 않고도 내용을 추가하거나 바꿀 수 있습니다.
+
+## 수록 프로젝트
+
+| 프로젝트 | 구분 | 역할 |
+|---|---|---|
+| REWIND | 개인 | 프론트엔드 개발 |
+| A.R.I. (자율주행 재난 구조 로봇) | 개인 / IoT | 기획, 하드웨어, 센서 제어, 주행 알고리즘 |
+| 서가로 | 개인 | 서비스 기획, 프론트엔드 개발 |
+| RarePick | 팀 아이디어톤 | 백엔드, 기획 참여 |
+| 맞춤형 구글 대시보드 | 개인 | 프론트엔드 개발 |
+| 쉼표하우스 | 팀 (5명) | 팀장, 프론트엔드 개발 |
+
+## 기술 스택
+
+- **프레임워크:** React 19, TypeScript, Vite
+- **스타일과 애니메이션:** Tailwind CSS 4, Framer Motion
+- **라우팅:** React Router 7
+- **아이콘:** lucide-react, react-icons
+- **배포:** Vercel
+
+## 실행 방법
+
+Node.js 20.19 이상이 필요합니다.
+
+```bash
+npm install
+npm run dev      # 개발 서버
+npm run build    # 타입 검사 후 프로덕션 빌드 (dist/)
+npm run preview  # 빌드 결과 미리 보기
+```
+
+## 폴더 구조
+
+```
+src/
+├── components/   화면 섹션과 UI 컴포넌트 (Hero, Projects, Contact 등)
+├── data/         프로젝트, 경력, 기술 스택 콘텐츠
+├── hooks/        스크롤 위치와 현재 섹션을 추적하는 훅
+├── pages/        메인 페이지와 프로젝트 상세 페이지
+└── utils/        동영상과 YouTube 링크 처리
+public/
+└── videos/       첫 화면 프로필 영상
+```
+
+## 프로젝트 추가하기
+
+`src/data/projects.ts`의 `projects` 배열에 항목을 추가하면 목록과 상세 페이지에 함께 반영됩니다.
+`githubUrl`과 `deployUrl`을 넣으면 상세 페이지에 저장소 버튼과 배포 버튼이 표시됩니다.
+
+## 연락처
+
+- GitHub: [Chae102](https://github.com/Chae102)
+- Email: coth4498@naver.com

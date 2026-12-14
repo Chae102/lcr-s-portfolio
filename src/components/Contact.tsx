@@ -82,7 +82,7 @@ export function Contact() {
         </motion.a>
         <div className="contact-columns">
           <p>
-            프론트엔드 개발, 프로젝트 협업, 포트폴리오 관련 문의가 있다면 편하게 연락 주세요. 빠르게 확인하고
+            웹 서비스 개발, 프로젝트 협업, 포트폴리오 관련 문의가 있다면 편하게 연락 주세요. 빠르게 확인하고
             답장드리겠습니다.
           </p>
           <div className="contact-actions">
