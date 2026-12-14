@@ -66,7 +66,7 @@ export const projects: Project[] = [
     title: "빌려드립니다",
     englishTitle: "Campus Loan",
     subtitle: "동양미래대학교 총학생회 물품 대여 관리 시스템",
-    type: "팀 프로젝트 · 실서비스",
+    type: "팀 프로젝트 · 실서비스 운영 예정",
     period: "2026.11 ~ 2026.12",
     members: "2명",
     role: "Backend · Infra",
@@ -80,7 +80,7 @@ export const projects: Project[] = [
       "관리자 로그인·권한·CSRF 보안 설정과 로그인 시도 제한",
       "SOLAPI 문자 발송, 반납·연체 안내 예약, Google Sheets 당직표 연동",
       "관리자 대시보드·통계·작업 이력 API",
-      "AWS EC2에 Docker Compose·Nginx·HTTPS로 운영 배포",
+      "AWS EC2에 Docker Compose·Nginx·HTTPS로 배포 (실서비스 운영 예정)",
     ],
     tags: [
       "Java 17",
@@ -113,9 +113,9 @@ export const projects: Project[] = [
       "공공데이터포털 특일 정보 API로 공휴일 자동 휴무",
     ],
     highlights: [
-      "실제 총학생회 운영 업무를 대체하기 위해 만든 실서비스입니다.",
+      "실제 총학생회 대여 업무를 대체하기 위해 만들었고, 실서비스 운영을 앞두고 있습니다.",
       "관리자 동시 승인 상황을 동시성 테스트로 검증했습니다.",
-      "Docker Compose, Nginx, Let's Encrypt로 HTTPS 운영 환경을 직접 구성했습니다.",
+      "Docker Compose, Nginx, Let's Encrypt로 HTTPS 배포 환경을 직접 구성했습니다.",
     ],
     showHighlights: true,
     learnings: [
