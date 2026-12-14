@@ -11,26 +11,38 @@ export type ExperienceItem = {
 export const experiences: ExperienceItem[] = [
   {
     category: "Activity",
-    title: "UMC 모바일 파트 Challenger",
+    title: "UMC PE 모바일 파트 Challenger",
     period: "2026.09 ~ 현재",
     role: "대학생 개발 연합 동아리 활동",
     description: [
-      "웹 파트에 이어 UMC 모바일 파트 Challenger로 활동하며 모바일 앱 개발을 학습하고 있습니다.",
+      "웹 파트에 이어 UMC 개발자(PE) 파트 중 모바일 파트 Challenger로 활동하며 모바일 앱 개발을 학습하고 있습니다.",
       "매주 미션과 스터디로 새로운 플랫폼의 개발 흐름을 익히고 있습니다.",
     ],
     tags: ["UMC", "Mobile", "Git/GitHub", "Discord"],
   },
   {
     category: "Activity",
-    title: "UMC 웹 파트 Challenger",
+    title: "UMC PE 웹 파트 Challenger",
     period: "2026.03 ~ 2026.08",
     role: "대학생 개발 연합 동아리 활동",
     project: "Pebble 프론트엔드 개발",
     description: [
-      "대학생 개발 연합 동아리 UMC에서 웹 파트 Challenger로 활동하며 React, TypeScript, Tailwind CSS 등 프론트엔드 기술을 학습했습니다.",
+      "대학생 개발 연합 동아리 UMC에서 개발자(PE) 웹 파트 Challenger로 활동하며 React, TypeScript, Tailwind CSS 등 프론트엔드 기술을 학습했습니다.",
       "Git/GitHub, Discord, Swagger 기반 협업을 경험했고, 매주 미션과 팀 프로젝트 Pebble을 통해 실무에 가까운 개발 흐름을 익혔습니다.",
     ],
     tags: ["React", "TypeScript", "Tailwind CSS", "Git/GitHub", "Swagger", "Discord"],
+  },
+  {
+    category: "Award",
+    title: "2026 SW개발보안 경진대회 우수상",
+    period: "2026.11",
+    role: "첨단분야 혁신융합대학 사업협의회장상",
+    project: "이어가기 · 첨단분야 혁신융합대학 사업협의회장상",
+    description: [
+      "아동센터 봉사 멘토 인계 수첩 '이어가기'로 결선(11팀)에 진출해 우수상을 받았습니다.",
+      "4명 팀에서 보안 테스트를 맡아 수동 공격 시나리오로 권한·인증 설계를 검증했습니다.",
+    ],
+    tags: ["Award", "Secure Coding", "Security Testing", "이어가기"],
   },
   {
     category: "Award",
