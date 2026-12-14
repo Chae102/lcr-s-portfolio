@@ -43,7 +43,7 @@ function YouTubeItem({ item, title }: { item: ProjectMedia; title: string }) {
 }
 
 export function MediaPlayer({ media, title }: MediaPlayerProps) {
-  const playable = media.filter((item) => item.type === "youtube" || item.type === "image");
+  const playable = media.filter((item) => item.type === "youtube" || item.type === "video" || item.type === "image");
   if (!playable.length) return null;
 
   return (
@@ -51,6 +51,11 @@ export function MediaPlayer({ media, title }: MediaPlayerProps) {
       {playable.map((item) =>
         item.type === "youtube" ? (
           <YouTubeItem key={item.src} item={item} title={title} />
+        ) : item.type === "video" ? (
+          <figure className="media-figure" key={item.src}>
+            <video className="player player--video" src={item.src} poster={item.poster} controls preload="none" playsInline aria-label={item.alt ?? `${title} 시연 영상`} />
+            {item.caption ? <figcaption>{item.caption}</figcaption> : null}
+          </figure>
         ) : (
           <figure className="media-figure" key={item.src}>
             <img src={item.src} alt={item.alt ?? title} loading="lazy" />

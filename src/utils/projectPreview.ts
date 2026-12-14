@@ -4,9 +4,10 @@ import { getYouTubeThumbnailUrl } from "./youtube";
 /** 프로젝트 목록 카드의 미리보기 이미지와 시연 영상 주소 */
 export function getProjectPreview(project: Project) {
   const youtube = project.media?.find((item) => item.type === "youtube");
+  const video = project.media?.find((item) => item.type === "youtube" || item.type === "video");
   const image = project.card.thumbnail ?? (youtube ? getYouTubeThumbnailUrl(youtube.src) : null);
   const fallbackImage = !project.card.thumbnail && youtube ? getYouTubeThumbnailUrl(youtube.src, "hq") : null;
-  const demoUrl = project.card.demoUrl ?? youtube?.src ?? null;
+  const demoUrl = project.card.demoUrl ?? video?.src ?? null;
   return { image, fallbackImage, demoUrl };
 }
 

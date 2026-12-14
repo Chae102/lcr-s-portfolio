@@ -19,9 +19,9 @@ export type ProjectCard = {
   accent: ProjectAccent;
   shortRole: string;
   shortDesc: string;
-  /** YouTube 영상이 없을 때 쓸 미리보기 이미지 */
+  /** 목록 카드에 보여 줄 실제 화면 이미지 (16:9) */
   thumbnail?: string;
-  /** YouTube가 아닌 시연 영상 주소 */
+  /** media에 없는 시연 영상 주소 */
   demoUrl?: string;
 };
 
@@ -82,6 +82,7 @@ export const projects: Project[] = [
   {
     slug: "campus-loan",
     card: {
+      thumbnail: "/images/projects/campus-loan.jpg",
       kind: "team",
       label: "CAMPUS LOAN",
       tagline: "실서비스 운영 예정",
@@ -164,6 +165,7 @@ export const projects: Project[] = [
   {
     slug: "oreum",
     card: {
+      thumbnail: "/images/projects/oreum.jpg",
       kind: "team",
       label: "OREUM",
       tagline: "복지 절벽 탐지 시뮬레이터",
@@ -239,6 +241,7 @@ export const projects: Project[] = [
   {
     slug: "ieogagi",
     card: {
+      thumbnail: "/images/projects/ieogagi.jpg",
       kind: "team",
       label: "IEOGAGI",
       tagline: "배정 기간 = 열람 권한",
@@ -302,6 +305,7 @@ export const projects: Project[] = [
   {
     slug: "pebble",
     card: {
+      thumbnail: "/images/projects/pebble.jpg",
       kind: "team",
       label: "PEBBLE",
       tagline: "UMC 10기 팀 프로젝트",
@@ -348,6 +352,15 @@ export const projects: Project[] = [
       "디자인 토큰으로 색을 관리하면 다크모드처럼 앱 전체에 걸친 변경을 안전하게 할 수 있다는 점을 배웠습니다.",
       "여러 명이 같은 저장소에서 작업하며 브랜치 전략, PR 리뷰, 충돌 해결을 경험했습니다.",
     ],
+    media: [
+      {
+        type: "video",
+        src: "/videos/pebble-demo.mp4",
+        poster: "/images/projects/pebble.jpg",
+        alt: "Pebble 랜딩 페이지 시연 영상",
+        caption: "Pebble 랜딩 페이지 시연 영상",
+      },
+    ],
     visualType: "rewind",
     mockupText: {
       label: "TODO / CALENDAR",
@@ -360,6 +373,7 @@ export const projects: Project[] = [
   {
     slug: "tireon",
     card: {
+      thumbnail: "/images/projects/tireon.jpg",
       kind: "team",
       label: "TIREON",
       tagline: "Pleos Connect 운전 코칭",
@@ -404,6 +418,15 @@ export const projects: Project[] = [
       "차량 데이터처럼 값이 빠지거나 지원되지 않는 신호가 있는 환경에서는 예외 상황을 먼저 정의해야 한다는 점을 배웠습니다.",
       "에뮬레이터 검증으로 실제 차량 없이도 판정 로직의 오류를 찾아내는 방법을 익혔습니다.",
     ],
+    media: [
+      {
+        type: "video",
+        src: "/videos/tireon-demo.mp4",
+        poster: "/images/projects/tireon.jpg",
+        alt: "TIREON 시연 영상",
+        caption: "TIREON 시연 영상",
+      },
+    ],
     visualType: "rewind",
     mockupText: {
       label: "VEHICLE DATA COACHING",
@@ -415,13 +438,13 @@ export const projects: Project[] = [
   {
     slug: "battle-kart",
     card: {
+      thumbnail: "/images/projects/battle-kart.jpg",
       kind: "team",
       label: "BATTLE ARENA",
       tagline: "6x6 LED IoT 대전 게임",
       accent: "green",
       shortRole: "기획 · 시스템 설계 · HW/SW 통합",
       shortDesc: "LED 바닥 위에서 자율주행 카트 두 대가 점수 칸을 차지하고 공격하는 게임입니다. 서버가 맵과 점수를, 카트가 스스로 경로를 정합니다.",
-      thumbnail: "/images/battle-kart-demo.jpg",
       demoUrl: "https://github.com/Chae102/autonomous-battle-kart/blob/main/docs/demo.mp4",
     },
     title: "LED 타일 카트 배틀 아레나",
@@ -477,6 +500,7 @@ export const projects: Project[] = [
   {
     slug: "rewind",
     card: {
+      thumbnail: "/images/projects/rewind.jpg",
       kind: "solo",
       label: "REWIND",
       tagline: "레트로 영화 아카이브",
@@ -545,6 +569,7 @@ export const projects: Project[] = [
   {
     slug: "rescue-robot",
     card: {
+      thumbnail: "/images/projects/rescue-robot.jpg",
       kind: "solo",
       label: "A.R.I.",
       tagline: "자율주행 재난대응 로봇",
@@ -754,6 +779,7 @@ export const projects: Project[] = [
   {
     slug: "rarepick",
     card: {
+      thumbnail: "/images/projects/rarepick.jpg",
       kind: "team",
       label: "RAREPICK",
       tagline: "특수동물 진단 · 병원 추천",
@@ -845,6 +871,7 @@ export const projects: Project[] = [
   {
     slug: "google-dashboard",
     card: {
+      thumbnail: "/images/projects/google-dashboard.jpg",
       kind: "solo",
       label: "MY GOOGLE",
       tagline: "개인 맞춤 대시보드",
@@ -914,6 +941,7 @@ export const projects: Project[] = [
   {
     slug: "comma-house",
     card: {
+      thumbnail: "/images/projects/comma-house.jpg",
       kind: "team",
       label: "COMMA HOUSE",
       tagline: "첫 팀 프로젝트",

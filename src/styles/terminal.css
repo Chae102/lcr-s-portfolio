@@ -1033,6 +1033,16 @@ a.contact__row:hover {
   opacity: 0.9;
 }
 
+.media-figure {
+  margin: 0;
+}
+
+.player--video {
+  display: block;
+  height: auto;
+  object-fit: contain;
+}
+
 .media-figure figcaption {
   margin-top: 6px;
   color: var(--muted);
