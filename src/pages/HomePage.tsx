@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { ContributionCalendar } from "../components/ContributionCalendar";
+import { DolphinBanner } from "../components/DolphinBanner";
+import { ProfileCard } from "../components/ProfileCard";
 import { experiences } from "../data/experience";
 import { profile } from "../data/profile";
 import { projects } from "../data/projects";
@@ -350,6 +353,10 @@ export function HomePage() {
           </button>
         ))}
       </div>
+
+      <ProfileCard />
+      <ContributionCalendar user={profile.handle} />
+      <DolphinBanner />
     </main>
   );
 }

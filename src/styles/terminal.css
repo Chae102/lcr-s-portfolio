@@ -1241,3 +1241,348 @@ a.contact__row:hover {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* home: profile */
+.profile-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 32px clamp(40px, 10vw, 140px);
+  margin-top: 56px;
+}
+
+.dolphin-avatar {
+  flex: none;
+  border-radius: 50%;
+  max-width: 60vw;
+  height: auto;
+}
+
+.dolphin-avatar__body {
+  animation: bob 2.4s ease-in-out infinite;
+}
+
+@keyframes bob {
+  50% { transform: translateY(-1.5px); }
+}
+
+.profile-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  font-size: clamp(16px, 2.4vw, 22px);
+  font-weight: 700;
+  color: #fff;
+}
+
+.profile-card__info li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.profile-card__info svg {
+  flex: none;
+  font-size: 1.3em;
+}
+
+.profile-card__info a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.profile-card__info a:hover {
+  color: var(--green);
+}
+
+.profile-card__stack {
+  gap: 28px !important;
+}
+
+.profile-card__stack svg {
+  font-size: 2.4em;
+}
+
+/* home: contributions */
+.contrib {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.contrib__title {
+  font-size: clamp(16px, 2.6vw, 22px);
+  color: #fff;
+}
+
+.contrib__title a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.contrib__title a:hover {
+  color: var(--green);
+}
+
+.contrib__card {
+  width: 100%;
+  padding: 16px 18px 0;
+}
+
+.contrib__message {
+  padding: 24px 0 40px;
+  text-align: center;
+}
+
+.contrib__scroll {
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+
+.contrib__grid {
+  --cell: 14px;
+  --gap: 4px;
+  display: flex;
+  gap: var(--gap);
+  width: max-content;
+  margin: 0 auto;
+}
+
+.contrib__weekdays,
+.contrib__week {
+  display: grid;
+  grid-template-rows: 16px repeat(7, var(--cell));
+  gap: var(--gap);
+}
+
+.contrib__weekdays {
+  margin-right: 4px;
+  font-size: 10px;
+  color: var(--muted);
+  line-height: var(--cell);
+}
+
+.contrib__weekdays span:first-child {
+  height: 16px;
+}
+
+.contrib__month {
+  font-size: 10px;
+  color: var(--muted);
+  white-space: nowrap;
+  width: var(--cell);
+  overflow: visible;
+}
+
+.contrib__day {
+  display: inline-block;
+  width: var(--cell, 11px);
+  height: var(--cell, 11px);
+  border-radius: 2px;
+}
+
+.contrib__day.is-empty { background: transparent; }
+.contrib__day.level-0 { background: #1f242c; }
+.contrib__day.level-1 { background: #0e4429; }
+.contrib__day.level-2 { background: #006d32; }
+.contrib__day.level-3 { background: #26a641; }
+.contrib__day.level-4 { background: #39d353; }
+
+.contrib__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding: 8px 0 14px;
+  font-size: 12px;
+}
+
+.contrib__legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+}
+
+.contrib__legend .contrib__day {
+  --cell: 11px;
+}
+
+.contrib__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0 -18px;
+  border-top: 1px solid var(--line);
+}
+
+.contrib__stats > div {
+  padding: 18px 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.contrib__stats > div + div {
+  border-left: 1px solid var(--line);
+}
+
+.contrib__stats dt {
+  font-size: 13px;
+  color: var(--white);
+}
+
+.contrib__stats dd {
+  margin: 0;
+  font-size: 13px;
+}
+
+.contrib__stats dd.tone-green {
+  font-size: clamp(22px, 3.4vw, 30px);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* home: dolphin banner */
+.dolphin-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 56px;
+  overflow: hidden;
+}
+
+.dolphin-banner__rule {
+  width: 100%;
+  height: 12px;
+  background-image: linear-gradient(var(--white), var(--white)), linear-gradient(var(--white), var(--white));
+  background-size: 100% 2px, 100% 2px;
+  background-position: 0 2px, 0 8px;
+  background-repeat: no-repeat;
+  mask: repeating-linear-gradient(90deg, #000 0 9px, transparent 9px 13px);
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 9px, transparent 9px 13px);
+  opacity: 0.85;
+}
+
+.dolphin-banner__title {
+  font-size: clamp(14px, 2.4vw, 22px);
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  padding: 6px 0;
+}
+
+.dolphin-sea {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 40px;
+  font-size: clamp(14px, 2vw, 20px);
+  font-weight: 700;
+  color: var(--blue);
+  white-space: pre;
+}
+
+.dolphin-sea__lane {
+  display: flex;
+  justify-content: space-around;
+  gap: 24px;
+}
+
+.dolphin-sea__segment {
+  display: inline-block;
+  animation: swim var(--swim-duration, 6s) ease-in-out var(--swim-delay, 0s) infinite alternate;
+}
+
+@keyframes swim {
+  from { transform: translateX(-28px); }
+  to { transform: translateX(28px); }
+}
+
+.dolphin-text {
+  position: relative;
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  white-space: pre;
+  cursor: pointer;
+}
+
+.dolphin-text__name {
+  display: inline-block;
+  color: #fff;
+  animation: hop 4.5s ease-in-out var(--jump-delay, 2s) infinite;
+}
+
+.dolphin-text__name.is-jumping {
+  animation: big-jump 0.9s cubic-bezier(0.3, 0.7, 0.4, 1) 1;
+}
+
+@keyframes hop {
+  0%, 82%, 100% { transform: none; }
+  88% { transform: translateY(-14px) rotate(-8deg); }
+  94% { transform: translateY(0) rotate(6deg); }
+}
+
+@keyframes big-jump {
+  0% { transform: none; }
+  45% { transform: translateY(-46px) rotate(-14deg); }
+  80% { transform: translateY(4px) rotate(10deg); }
+  100% { transform: none; }
+}
+
+.dolphin-text__splash {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  font-size: 12px;
+  color: var(--green);
+  pointer-events: none;
+  animation: splash 0.9s ease-out forwards;
+}
+
+@keyframes splash {
+  from { opacity: 1; transform: translate(-50%, 0); }
+  to { opacity: 0; transform: translate(-50%, -26px); }
+}
+
+.dolphin-banner__hint {
+  margin-top: 20px;
+  font-size: 12px;
+}
+
+@media (max-width: 640px) {
+  .profile-card {
+    margin-top: 40px;
+  }
+
+  .contrib__grid {
+    --cell: 11px;
+    --gap: 3px;
+  }
+
+  .contrib__stats {
+    grid-template-columns: 1fr;
+  }
+
+  .contrib__stats > div + div {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .dolphin-sea__lane {
+    gap: 12px;
+  }
+
+  .dolphin-sea__lane .dolphin-sea__segment:nth-child(n + 3) {
+    display: none;
+  }
+}
