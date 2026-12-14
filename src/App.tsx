@@ -1,36 +1,28 @@
-import { useEffect, useState } from "react";
-import { AnimatePresence } from "framer-motion";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
-import LoadingScreen from "./components/LoadingScreen";
+import { Layout } from "./components/Layout";
 import ScrollToTop from "./components/ScrollToTop";
-import { PortfolioPage } from "./pages/PortfolioPage";
+import { ContactPage } from "./pages/ContactPage";
+import { ExperiencePage } from "./pages/ExperiencePage";
+import { HomePage } from "./pages/HomePage";
 import { ProjectDetailPage } from "./pages/ProjectDetailPage";
+import { ProjectsPage } from "./pages/ProjectsPage";
+import { SkillsPage } from "./pages/SkillsPage";
 
 export default function App() {
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      setIsLoading(false);
-    }, 1200);
-
-    return () => window.clearTimeout(timer);
-  }, []);
-
   return (
     <BrowserRouter>
-      <AnimatePresence mode="wait">{isLoading && <LoadingScreen />}</AnimatePresence>
-
-      {!isLoading && (
-        <>
-          <ScrollToTop />
-          <Routes>
-            <Route path="/" element={<PortfolioPage />} />
-            <Route path="/projects/:slug" element={<ProjectDetailPage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </>
-      )}
+      <ScrollToTop />
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/projects" element={<ProjectsPage />} />
+          <Route path="/projects/:slug" element={<ProjectDetailPage />} />
+          <Route path="/experience" element={<ExperiencePage />} />
+          <Route path="/skills" element={<SkillsPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Route>
+      </Routes>
     </BrowserRouter>
   );
 }

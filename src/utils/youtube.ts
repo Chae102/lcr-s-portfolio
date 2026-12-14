@@ -35,15 +35,14 @@ export function getYouTubeVideoId(src: string) {
 
 export function getYouTubeThumbnailUrl(src: string) {
   const videoId = getYouTubeVideoId(src);
-  return videoId ? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg` : null;
+  return videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : null;
 }
 
 export function getYouTubeEmbedUrl(src: string) {
   const videoId = getYouTubeVideoId(src);
+  return videoId ? `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0` : null;
+}
 
-  if (!videoId) {
-    return src;
-  }
-
-  return `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&controls=0&loop=1&playlist=${videoId}&playsinline=1&rel=0&modestbranding=1`;
+export function isYouTubeShorts(src: string) {
+  return src.includes("/shorts/");
 }

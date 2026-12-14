@@ -6,6 +6,10 @@ export type ExperienceItem = {
   project?: string;
   description: string[];
   tags: string[];
+  /** 시상 사진 등 함께 보여 줄 이미지 */
+  photo?: string;
+  /** 관련 프로젝트 상세 페이지 slug */
+  projectSlug?: string;
 };
 
 export const experiences: ExperienceItem[] = [
@@ -31,6 +35,7 @@ export const experiences: ExperienceItem[] = [
       "Git/GitHub, Discord, Swagger 기반 협업을 경험했고, 매주 미션과 팀 프로젝트 Pebble을 통해 실무에 가까운 개발 흐름을 익혔습니다.",
     ],
     tags: ["React", "TypeScript", "Tailwind CSS", "Git/GitHub", "Swagger", "Discord"],
+    projectSlug: "pebble",
   },
   {
     category: "Award",
@@ -43,6 +48,8 @@ export const experiences: ExperienceItem[] = [
       "4명 팀에서 보안 테스트를 맡아 수동 공격 시나리오로 권한·인증 설계를 검증했습니다.",
     ],
     tags: ["Award", "Secure Coding", "Security Testing", "이어가기"],
+    photo: "/images/award-sw-security.jpg",
+    projectSlug: "ieogagi",
   },
   {
     category: "Award",
@@ -55,5 +62,6 @@ export const experiences: ExperienceItem[] = [
       "레어픽은 아이디어톤 성격의 프로젝트이므로 실제 완성 코드나 배포 링크는 없습니다.",
     ],
     tags: ["Award", "Ideathon", "RarePick", "Service Planning", "Wireframe"],
+    projectSlug: "rarepick",
   },
 ];

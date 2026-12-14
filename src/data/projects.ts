@@ -8,8 +8,26 @@ export type ProjectMedia = {
   caption?: string;
 };
 
+export type ProjectAccent = "green" | "blue" | "yellow" | "purple" | "red";
+
+/** 터미널 포트폴리오의 프로젝트 목록 카드에 쓰는 짧은 정보 */
+export type ProjectCard = {
+  kind: "team" | "solo";
+  /** 미리보기 이미지가 없을 때 크게 보여 줄 영문 이름 */
+  label: string;
+  tagline: string;
+  accent: ProjectAccent;
+  shortRole: string;
+  shortDesc: string;
+  /** YouTube 영상이 없을 때 쓸 미리보기 이미지 */
+  thumbnail?: string;
+  /** YouTube가 아닌 시연 영상 주소 */
+  demoUrl?: string;
+};
+
 export type Project = {
   slug: string;
+  card: ProjectCard;
   title: string;
   englishTitle?: string;
   koreanTitle?: string;
@@ -63,6 +81,14 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "campus-loan",
+    card: {
+      kind: "team",
+      label: "CAMPUS LOAN",
+      tagline: "실서비스 운영 예정",
+      accent: "green",
+      shortRole: "백엔드 · 인프라",
+      shortDesc: "총학생회 물품 대여 업무를 하나의 웹사이트로 통합하는 시스템입니다(운영 예정). 운영시간·재고·이용 제한을 서버가 검사해 신청 가능 여부를 바로 안내합니다.",
+    },
     title: "빌려드립니다",
     englishTitle: "Campus Loan",
     subtitle: "동양미래대학교 총학생회 물품 대여 관리 시스템",
@@ -137,6 +163,14 @@ export const projects: Project[] = [
   },
   {
     slug: "oreum",
+    card: {
+      kind: "team",
+      label: "OREUM",
+      tagline: "복지 절벽 탐지 시뮬레이터",
+      accent: "blue",
+      shortRole: "기획 · 데이터 분석 · 풀스택",
+      shortDesc: "소득이 늘 때 복지 혜택이 한꺼번에 끊기는 구간을 1만 원 단위로 계산해 시각화하는 AI 기반 자립경로 시뮬레이터입니다.",
+    },
     title: "오름",
     englishTitle: "Oreum",
     subtitle: "AI 기반 복지 절벽 탐지 · 자립경로 시뮬레이터",
@@ -204,6 +238,14 @@ export const projects: Project[] = [
   },
   {
     slug: "ieogagi",
+    card: {
+      kind: "team",
+      label: "IEOGAGI",
+      tagline: "배정 기간 = 열람 권한",
+      accent: "yellow",
+      shortRole: "보안 테스트",
+      shortDesc: "봉사 멘토가 바뀌어도 아이의 학습 기록이 이어지고, 멘토는 배정 기간에만 기록을 볼 수 있는 보안 설계 인계 수첩입니다.",
+    },
     title: "이어가기",
     englishTitle: "Ieogagi",
     subtitle: "아동센터 봉사 멘토 인계 수첩 · 배정 기간에만 아동 기록이 열리는 보안 설계 웹 서비스",
@@ -259,6 +301,14 @@ export const projects: Project[] = [
   },
   {
     slug: "pebble",
+    card: {
+      kind: "team",
+      label: "PEBBLE",
+      tagline: "UMC 10기 팀 프로젝트",
+      accent: "purple",
+      shortRole: "프론트엔드",
+      shortDesc: "Category → Milestone → Task 계층형 투두리스트입니다. 랜딩·설정 페이지와 앱 전반의 다크모드를 맡았습니다.",
+    },
     title: "Pebble",
     koreanTitle: "페블",
     subtitle: "Category → Milestone → Task 계층형 여정 관리 투두리스트",
@@ -309,6 +359,14 @@ export const projects: Project[] = [
   },
   {
     slug: "tireon",
+    card: {
+      kind: "team",
+      label: "TIREON",
+      tagline: "Pleos Connect 운전 코칭",
+      accent: "red",
+      shortRole: "기획 · QA · 버그 수정",
+      shortDesc: "차량 신호로 급가속·급제동·방향지시등 누락을 감지하고 음성과 화면으로 코칭하는 초보 운전자용 앱입니다.",
+    },
     title: "TIREON",
     koreanTitle: "티레온",
     subtitle: "현대자동차 Pleos Connect 차량 데이터 기반 운전 코칭 앱",
@@ -356,6 +414,16 @@ export const projects: Project[] = [
   },
   {
     slug: "battle-kart",
+    card: {
+      kind: "team",
+      label: "BATTLE ARENA",
+      tagline: "6x6 LED IoT 대전 게임",
+      accent: "green",
+      shortRole: "기획 · 시스템 설계 · HW/SW 통합",
+      shortDesc: "LED 바닥 위에서 자율주행 카트 두 대가 점수 칸을 차지하고 공격하는 게임입니다. 서버가 맵과 점수를, 카트가 스스로 경로를 정합니다.",
+      thumbnail: "/images/battle-kart-demo.jpg",
+      demoUrl: "https://github.com/Chae102/autonomous-battle-kart/blob/main/docs/demo.mp4",
+    },
     title: "LED 타일 카트 배틀 아레나",
     englishTitle: "Autonomous Battle Kart",
     subtitle: "6×6 LED 바닥 위에서 자율주행 카트 두 대가 대결하는 IoT 게임",
@@ -408,6 +476,14 @@ export const projects: Project[] = [
   },
   {
     slug: "rewind",
+    card: {
+      kind: "solo",
+      label: "REWIND",
+      tagline: "레트로 영화 아카이브",
+      accent: "yellow",
+      shortRole: "프론트엔드",
+      shortDesc: "시대별 명작 영화와 시청 가능한 OTT를 함께 보여 주는 영화 큐레이션 서비스입니다.",
+    },
     title: "REWIND",
     subtitle: "시대별 명작 영화와 OTT 정보를 탐색하는 레트로 영화 아카이브",
     type: "개인 프로젝트",
@@ -468,6 +544,14 @@ export const projects: Project[] = [
   },
   {
     slug: "rescue-robot",
+    card: {
+      kind: "solo",
+      label: "A.R.I.",
+      tagline: "자율주행 재난대응 로봇",
+      accent: "red",
+      shortRole: "임베디드 개발",
+      shortDesc: "다중 센서로 화재·고온·암흑·전복 위험을 감지하고 우선순위에 따라 대응하는 로봇입니다. 중간값 필터와 논블로킹 제어를 적용했습니다.",
+    },
     title: "A.R.I.",
     englishTitle: "Autonomous Rescue Intelligence",
     koreanTitle: "스마트 자율주행 재난대응 로봇",
@@ -669,6 +753,14 @@ export const projects: Project[] = [
   },
   {
     slug: "rarepick",
+    card: {
+      kind: "team",
+      label: "RAREPICK",
+      tagline: "특수동물 진단 · 병원 추천",
+      accent: "purple",
+      shortRole: "서비스 기획 · 와이어프레임",
+      shortDesc: "특수동물 보호자를 위한 AI 진단과 위치 기반 병원 추천 서비스를 기획하고 와이어프레임으로 구체화했습니다.",
+    },
     title: "RarePick",
     koreanTitle: "레어픽",
     subtitle: "특수동물 보호자를 위한 AI 진단 및 병원 추천 서비스",
@@ -752,6 +844,14 @@ export const projects: Project[] = [
   },
   {
     slug: "google-dashboard",
+    card: {
+      kind: "solo",
+      label: "MY GOOGLE",
+      tagline: "개인 맞춤 대시보드",
+      accent: "blue",
+      shortRole: "프론트엔드",
+      shortDesc: "검색·시간·날씨·할 일·뉴스·테마 설정을 한 화면에 모은 Google 스타일 개인 대시보드입니다.",
+    },
     title: "맞춤형 구글 대시보드",
     englishTitle: "My Google",
     subtitle: "검색, 시간, 날씨, 할 일, 뉴스를 한 화면에 모은 개인 맞춤형 Google 스타일 대시보드",
@@ -813,6 +913,14 @@ export const projects: Project[] = [
   },
   {
     slug: "comma-house",
+    card: {
+      kind: "team",
+      label: "COMMA HOUSE",
+      tagline: "첫 팀 프로젝트",
+      accent: "green",
+      shortRole: "팀장 · 프론트엔드",
+      shortDesc: "숙소 검색부터 상세, 예약·결제, 마이페이지까지 이어지는 숙소 예약 웹사이트입니다. 팀장으로 역할 분담과 페이지 흐름을 맡았습니다.",
+    },
     title: "쉼표하우스",
     englishTitle: "Comma House",
     subtitle: "웹프로그래밍 기초 기말 프로젝트 · 숙소 예약 웹사이트",
