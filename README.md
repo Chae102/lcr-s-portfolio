@@ -21,12 +21,12 @@
 | 오름 | 공모전 팀 (3명) | 기획, 데이터 분석, 풀스택 개발 | [oreum-welfare/oreum](https://github.com/oreum-welfare/oreum) |
 | Pebble | UMC 팀 | 프론트엔드 개발 | [umc-pebble/Pebble-Frontend](https://github.com/umc-pebble/Pebble-Frontend) |
 | TIREON | 공모전 팀 (3명) | 기획, QA, 버그 수정 | [TIREON1/TIREON](https://github.com/TIREON1/TIREON) |
-| LED 타일 카트 배틀 아레나 | 개인 / IoT | 하드웨어, 펌웨어, 게임 서버 | [Chae102/autonomous-battle-kart](https://github.com/Chae102/autonomous-battle-kart) |
-| REWIND | 개인 | 프론트엔드 개발 | |
-| A.R.I. (자율주행 재난 구조 로봇) | 개인 / IoT | 기획, 하드웨어, 센서 제어, 주행 알고리즘 | |
+| LED 타일 카트 배틀 아레나 | IoT 팀 | 코드 통합, 현장 튜닝, 문서화 | [Chae102/autonomous-battle-kart](https://github.com/Chae102/autonomous-battle-kart) |
+| REWIND | 개인 | 프론트엔드 개발 | [Chae102/REWIND](https://github.com/Chae102/REWIND) |
+| A.R.I. (자율주행 재난 구조 로봇) | 개인 / IoT | 기획, 하드웨어, 센서 제어, 주행 알고리즘 | [Chae102/ari-rescue-robot](https://github.com/Chae102/ari-rescue-robot) |
 | RarePick | 팀 아이디어톤 | 서비스 기획, 와이어프레임 | |
-| 맞춤형 구글 대시보드 | 개인 | 프론트엔드 개발 | |
-| 쉼표하우스 | 팀 (5명) | 팀장, 프론트엔드 개발 | |
+| 맞춤형 구글 대시보드 | 개인 | 프론트엔드 개발 | [Chae102/MyGoogle](https://github.com/Chae102/MyGoogle) |
+| 쉼표하우스 | 팀 (5명) | 팀장, 프론트엔드 개발 | [Chae102/commahouse](https://github.com/Chae102/commahouse) |
 
 ## 기술 스택
 
