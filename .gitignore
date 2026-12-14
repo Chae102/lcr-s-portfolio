@@ -3,3 +3,6 @@ dist
 .env
 .tmp-chrome-cdp
 *.tsbuildinfo
+# tsc -b가 vite.config.ts에서 만들어 내는 파일
+vite.config.js
+vite.config.d.ts

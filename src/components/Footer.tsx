@@ -56,7 +56,7 @@ export function Footer() {
       <div className="footer-inner">
         <div>
           <h2>이채린</h2>
-          <p className="footer-role">Frontend Developer</p>
+          <p className="footer-role">Fullstack Developer</p>
         </div>
         <div>
           <h3>Quick Links</h3>

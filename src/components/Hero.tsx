@@ -72,16 +72,17 @@ export function Hero() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.12, duration: 0.7, ease: "easeOut" }}
       >
-        <p className="hero-kicker">Chaerin Lee · Frontend Developer</p>
+        <p className="hero-kicker">Chaerin Lee · Fullstack Developer</p>
         <h1>
           안녕하세요.
           <br />
-          프론트엔드 개발자
+          풀스택 개발자
           <br />
           <span>이채린</span>입니다.
         </h1>
         <p className="hero-summary">
-          HTML/CSS 기초부터 React, TypeScript, AI API 연동까지 직접 구현하며 성장하는 프론트엔드 개발자입니다.
+          React, TypeScript로 만드는 화면부터 Java, Spring, MySQL로 만드는 서버까지 서비스 전체 흐름을 직접
+          구현하며 성장하는 개발자입니다.
         </p>
       </motion.div>
 

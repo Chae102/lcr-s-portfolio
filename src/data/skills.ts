@@ -26,7 +26,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     category: "Backend",
-    description: "안정적인 데이터 처리와 서버 구조에 대한 기초 이해",
+    description: "Java, Spring 기반 API 구현과 MySQL 데이터 설계",
     skills: [
       { name: "Java", featured: true },
       { name: "MySQL", featured: true },
