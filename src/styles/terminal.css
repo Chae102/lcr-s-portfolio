@@ -1252,6 +1252,16 @@ a.contact__row:hover {
   margin-top: 56px;
 }
 
+.profile-card__photo {
+  flex: none;
+  max-width: 60vw;
+  height: auto;
+  border-radius: 50%;
+  border: 3px solid var(--border, #30363d);
+  background: #fff;
+  object-fit: cover;
+}
+
 .dolphin-avatar {
   flex: none;
   border-radius: 50%;
