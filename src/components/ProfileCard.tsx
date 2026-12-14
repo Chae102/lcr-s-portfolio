@@ -1,12 +1,27 @@
+import { useState } from "react";
 import { FaAws, FaEnvelope, FaUniversity } from "react-icons/fa";
 import { SiReact, SiSpringboot } from "react-icons/si";
 import { profile } from "../data/profile";
 import { DolphinAvatar } from "./PixelDolphin";
 
 export function ProfileCard() {
+  // GitHub 프로필 사진을 그대로 쓰고, 불러오지 못하면 픽셀 돌고래로 대신한다
+  const [photoFailed, setPhotoFailed] = useState(false);
+
   return (
     <section className="profile-card" aria-label="프로필">
-      <DolphinAvatar size={220} />
+      {photoFailed ? (
+        <DolphinAvatar size={220} />
+      ) : (
+        <img
+          className="profile-card__photo"
+          src={`https://github.com/${profile.handle}.png?size=440`}
+          width={220}
+          height={220}
+          alt={`${profile.handle} 프로필 사진`}
+          onError={() => setPhotoFailed(true)}
+        />
+      )}
       <ul className="profile-card__info">
         <li>
           <FaUniversity aria-hidden="true" />

@@ -1,8 +1,9 @@
 import { useState, type CSSProperties } from "react";
+import { DOLPHIN_HEIGHT, DOLPHIN_WIDTH, DolphinPixels } from "./PixelDolphin";
 
-type Segment = { kind: "wave"; text: string } | { kind: "dolphin"; left: string; right: string } | { kind: "face"; text: string };
+type Segment = { kind: "wave"; text: string } | { kind: "dolphin"; left: string; right: string; flip?: boolean } | { kind: "face"; text: string };
 
-// 물결(~) 사이로 '돌고래'가 헤엄치는 세 줄
+// 물결(~) 사이로 픽셀 돌고래가 헤엄치는 세 줄
 const LANES: Segment[][] = [
   [
     { kind: "wave", text: "~~~~~~~~~~~~" },
@@ -11,7 +12,7 @@ const LANES: Segment[][] = [
   ],
   [
     { kind: "wave", text: "~~~~~   ~~~~~~~~" },
-    { kind: "wave", text: "~~~~~~~~~~~~" },
+    { kind: "dolphin", left: "~~~~", right: "~~~~~~", flip: true },
     { kind: "wave", text: "~~~~~~~~~" },
     { kind: "wave", text: "~~~~~~~~~" },
   ],
@@ -22,7 +23,7 @@ const LANES: Segment[][] = [
   ],
 ];
 
-function Dolphin({ left, right, delay }: { left: string; right: string; delay: number }) {
+function Dolphin({ left, right, delay, flip = false }: { left: string; right: string; delay: number; flip?: boolean }) {
   const [splashes, setSplashes] = useState(0);
   const [jumping, setJumping] = useState(false);
 
@@ -40,7 +41,15 @@ function Dolphin({ left, right, delay }: { left: string; right: string; delay: n
         style={{ "--jump-delay": `${delay}s` } as CSSProperties}
         onAnimationEnd={() => setJumping(false)}
       >
-        돌고래
+        <svg
+          className={`dolphin-text__pixels${flip ? " is-flipped" : ""}`}
+          viewBox={`0 0 ${DOLPHIN_WIDTH} ${DOLPHIN_HEIGHT}`}
+          width={DOLPHIN_WIDTH * 2}
+          height={DOLPHIN_HEIGHT * 2}
+          aria-hidden="true"
+        >
+          <DolphinPixels />
+        </svg>
       </span>
       {right}
       {splashes > 0 ? (
@@ -67,7 +76,7 @@ export function DolphinBanner() {
               return (
                 <span className="dolphin-sea__segment" style={style} key={index}>
                   {segment.kind === "dolphin" ? (
-                    <Dolphin left={segment.left} right={segment.right} delay={2 + laneIndex * 1.7} />
+                    <Dolphin left={segment.left} right={segment.right} flip={segment.flip} delay={2 + laneIndex * 1.7} />
                   ) : (
                     <span aria-hidden="true" className={segment.kind === "face" ? "tone-white" : undefined}>
                       {segment.text}
