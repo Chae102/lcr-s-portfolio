@@ -1518,7 +1518,9 @@ a.contact__row:hover {
 
 .dolphin-text__name {
   display: inline-block;
-  color: #fff;
+  margin: 0 4px;
+  vertical-align: middle;
+  line-height: 0;
   animation: hop 4.5s ease-in-out var(--jump-delay, 2s) infinite;
 }
 
@@ -1537,6 +1539,15 @@ a.contact__row:hover {
   45% { transform: translateY(-46px) rotate(-14deg); }
   80% { transform: translateY(4px) rotate(10deg); }
   100% { transform: none; }
+}
+
+.dolphin-text__pixels {
+  display: block;
+  image-rendering: pixelated;
+}
+
+.dolphin-text__pixels.is-flipped {
+  transform: scaleX(-1);
 }
 
 .dolphin-text__splash {
