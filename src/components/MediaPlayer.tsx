@@ -9,7 +9,7 @@ type MediaPlayerProps = {
 
 function YouTubeItem({ item, title }: { item: ProjectMedia; title: string }) {
   const [playing, setPlaying] = useState(false);
-  const thumbnail = getYouTubeThumbnailUrl(item.src);
+  const thumbnail = getYouTubeThumbnailUrl(item.src, "hq");
   const embed = getYouTubeEmbedUrl(item.src);
   const label = item.caption ?? item.alt ?? `${title} 시연 영상`;
   const shape = isYouTubeShorts(item.src) ? " is-vertical" : "";

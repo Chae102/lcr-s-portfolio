@@ -161,7 +161,7 @@ export function ProjectDetailPage() {
           <MediaPlayer media={project.media ?? []} title={project.title} />
         ) : demoUrl || project.card.thumbnail ? (
           <a href={demoUrl ?? "#"} target="_blank" rel="noreferrer" className="doc-media__link" aria-label={`${project.title} 시연 영상 보기`}>
-            <ProjectThumb project={project} number={projectNumber(index)} />
+            <ProjectThumb project={project} number={projectNumber(index)} showPlay={Boolean(demoUrl)} />
           </a>
         ) : (
           <ProjectThumb project={project} number={projectNumber(index)} />

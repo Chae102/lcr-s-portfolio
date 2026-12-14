@@ -51,12 +51,15 @@ export function ProjectsPage() {
           const detail = `/projects/${project.slug}`;
           return (
             <article className="card project-card fade-up" key={project.slug}>
-              <Link to={detail} className="project-card__media" aria-label={`${project.title} 상세 보기`} tabIndex={-1}>
+              <div className="project-card__media">
                 <ProjectThumb project={project} number={number} />
-              </Link>
+              </div>
               <div className="project-card__body">
                 <h2 className="project-card__title">
-                  <Link to={detail}>{project.title}</Link>
+                  {/* 카드 전체를 덮는 링크: 카드 어디를 눌러도 상세 화면으로 이동 */}
+                  <Link to={detail} className="project-card__stretched">
+                    {project.title}
+                  </Link>
                 </h2>
                 <p className="project-card__meta">
                   {project.period} · {teamLabel(project)}
@@ -68,7 +71,9 @@ export function ProjectsPage() {
                 </p>
                 <p className="project-card__stack">{project.tags.slice(0, 5).join(" · ")}</p>
                 <div className="project-card__links">
-                  <Link to={detail}>› 자세히 보기</Link>
+                  <span className="project-card__more" aria-hidden="true">
+                    › 자세히 보기
+                  </span>
                   {project.githubUrl ? (
                     <a href={project.githubUrl} target="_blank" rel="noreferrer">
                       › GitHub

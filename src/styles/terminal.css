@@ -510,9 +510,32 @@ a.card:hover,
 }
 
 .project-card {
+  position: relative;
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  cursor: pointer;
+}
+
+.project-card__stretched::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.project-card__stretched:focus-visible {
+  outline: none;
+}
+
+.project-card:has(.project-card__stretched:focus-visible) {
+  border-color: var(--green);
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.project-card__more {
+  color: var(--green);
 }
 
 .project-card__media {
@@ -643,7 +666,7 @@ a.card:hover,
   text-decoration: none;
 }
 
-.project-card__title a:hover {
+.project-card:hover .project-card__title a {
   color: var(--green);
 }
 
@@ -671,8 +694,15 @@ a.card:hover,
   font-size: 13px;
 }
 
-.project-card__links a {
+.project-card__links a,
+.project-card__more {
   padding: 6px 0;
+}
+
+/* 바깥 링크는 카드 전체 링크보다 위에 두어 따로 누를 수 있게 */
+.project-card__links a {
+  position: relative;
+  z-index: 2;
 }
 
 /* experience */

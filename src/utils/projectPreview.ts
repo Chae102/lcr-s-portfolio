@@ -5,8 +5,9 @@ import { getYouTubeThumbnailUrl } from "./youtube";
 export function getProjectPreview(project: Project) {
   const youtube = project.media?.find((item) => item.type === "youtube");
   const image = project.card.thumbnail ?? (youtube ? getYouTubeThumbnailUrl(youtube.src) : null);
+  const fallbackImage = !project.card.thumbnail && youtube ? getYouTubeThumbnailUrl(youtube.src, "hq") : null;
   const demoUrl = project.card.demoUrl ?? youtube?.src ?? null;
-  return { image, demoUrl };
+  return { image, fallbackImage, demoUrl };
 }
 
 export function projectNumber(index: number) {

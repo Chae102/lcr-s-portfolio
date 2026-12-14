@@ -33,9 +33,10 @@ export function getYouTubeVideoId(src: string) {
   }
 }
 
-export function getYouTubeThumbnailUrl(src: string) {
+/** maxres는 16:9 고화질(위아래 검은 띠 없음), hq는 모든 영상에 있는 4:3 이미지 */
+export function getYouTubeThumbnailUrl(src: string, size: "maxres" | "hq" = "maxres") {
   const videoId = getYouTubeVideoId(src);
-  return videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : null;
+  return videoId ? `https://i.ytimg.com/vi/${videoId}/${size}default.jpg` : null;
 }
 
 export function getYouTubeEmbedUrl(src: string) {
