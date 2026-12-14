@@ -64,6 +64,15 @@ export function ContactPage() {
             </a>
           </li>
           <li>
+            <a className="contact__row" href={profile.notionPortfolioUrl} target="_blank" rel="noreferrer">
+              <span className="contact__icon">
+                <SiNotion size={20} aria-hidden="true" />
+              </span>
+              <span className="contact__key">portfolio</span>
+              <span className="contact__value">Notion 포트폴리오</span>
+            </a>
+          </li>
+          <li>
             <a className="contact__row" href={profile.resumeUrl} target="_blank" rel="noreferrer">
               <span className="contact__icon">
                 <SiNotion size={20} aria-hidden="true" />
