@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { FaAws, FaEnvelope, FaUniversity } from "react-icons/fa";
-import { SiReact, SiSpringboot } from "react-icons/si";
+import { SiNotion, SiReact, SiSpringboot } from "react-icons/si";
 import { profile } from "../data/profile";
 import { DolphinAvatar } from "./PixelDolphin";
 
@@ -30,6 +30,12 @@ export function ProfileCard() {
         <li>
           <FaEnvelope aria-hidden="true" />
           <a href={`mailto:${profile.email}`}>{profile.email}</a>
+        </li>
+        <li>
+          <SiNotion aria-hidden="true" />
+          <a href={profile.notionPortfolioUrl} target="_blank" rel="noreferrer">
+            Notion 포트폴리오
+          </a>
         </li>
         <li className="profile-card__stack" aria-label="주요 기술: React, Spring Boot, AWS">
           <SiReact aria-hidden="true" title="React" />
