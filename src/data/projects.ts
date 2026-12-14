@@ -262,7 +262,7 @@ export const projects: Project[] = [
     title: "Pebble",
     koreanTitle: "페블",
     subtitle: "Category → Milestone → Task 계층형 여정 관리 투두리스트",
-    type: "UMC 팀 프로젝트",
+    type: "UMC 10기 팀 프로젝트",
     period: "2026.06 ~ 2026.08",
     members: "프론트엔드 4명 · 백엔드 6명",
     role: "Frontend 개발",
