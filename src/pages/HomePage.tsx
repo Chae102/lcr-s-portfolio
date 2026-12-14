@@ -23,15 +23,18 @@ type Line = {
 type Entry = { command: string; lines: Line[] };
 
 const INTRO_SEEN_KEY = "chaerin-intro-seen";
-const TICK_MS = 55;
+const TICK_MS = 40;
 const CMD_1 = `cd ~/${profile.handle}`;
 const CMD_2 = "install welcome-kit";
 // 인트로 타임라인 (단위: tick)
-const TYPE_1 = 6;
-const TYPE_2 = TYPE_1 + CMD_1.length + 10;
-const PROGRESS = TYPE_2 + CMD_2.length + 8;
-const BANNER = PROGRESS + 34 + 6;
-const INTRO_END = BANNER + 26;
+const TYPE_1 = 3;
+const TYPE_2 = TYPE_1 + CMD_1.length + 5;
+const PROGRESS = TYPE_2 + CMD_2.length + 4;
+/** 진행 바가 0%에서 100%까지 차는 데 걸리는 tick 수 */
+const PROGRESS_TICKS = 10;
+const BANNER = PROGRESS + PROGRESS_TICKS + 3;
+const LINE_GAP = 3;
+const INTRO_END = BANNER + LINE_GAP * 4;
 const BAR_WIDTH = 30;
 
 const awards = experiences.filter((item) => item.category === "Award");
@@ -232,7 +235,7 @@ export function HomePage() {
   const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
   const typed1 = CMD_1.slice(0, clamp(tick - TYPE_1, 0, CMD_1.length));
   const typed2 = CMD_2.slice(0, clamp(tick - TYPE_2, 0, CMD_2.length));
-  const percent = clamp((tick - PROGRESS) * 3, 0, 100);
+  const percent = clamp(Math.round(((tick - PROGRESS) / PROGRESS_TICKS) * 100), 0, 100);
   const filled = Math.round((percent / 100) * BAR_WIDTH);
 
   return (
@@ -287,13 +290,13 @@ export function HomePage() {
               <div className="dashed-rule" aria-hidden="true" />
             </div>
           ) : null}
-          {tick >= BANNER + 6 ? (
+          {tick >= BANNER + LINE_GAP ? (
             <h1 className="hello__lead fade-up">
               반가워요! {profile.headline}, {profile.name}입니다.
             </h1>
           ) : null}
-          {tick >= BANNER + 12 ? <p className="hello__english fade-up">Hi, I'm Chaerin Lee — {profile.englishHeadline}.</p> : null}
-          {tick >= BANNER + 18 ? (
+          {tick >= BANNER + LINE_GAP * 2 ? <p className="hello__english fade-up">Hi, I'm Chaerin Lee — {profile.englishHeadline}.</p> : null}
+          {tick >= BANNER + LINE_GAP * 3 ? (
             <ul className="hello__facts fade-up">
               <li>{profile.school}</li>
               <li className="tone-green">UMC 11기 PE 모바일 파트</li>
